@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+/* Tokens de design: a sala de espera. Parede clara, barra de tinta verde, piso e cadeiras. */
+@theme {
+  --color-ink: #10302a;
+  --color-ink-soft: #3b554d;
+  --color-parede: #f4f8f5;
+  --color-tinta: #0c6a50;
+  --color-tinta-clara: #cfe6dc;
+  --color-piso: #d3ddd6;
+  --color-piso-fundo: #b9c7be;
+  --color-livre: #f2552c;
+  --color-ocupada: #f6a3bb;
+  --color-gratis: #f8c42e;
+  --color-objeto: #2459c9;
+  /* Sistema: bordas finas de cartões e campos */
+  --color-linha: #d6e0d9;
+
+  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-gabarito), var(--font-hanken), sans-serif;
+
+  --radius-controle: 10px;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Um objeto cai na cadeira: é o único movimento próprio da página */
+  --animate-cair: cair 460ms both;
+
+  @keyframes cair {
+    0% {
+      opacity: 0;
+      transform: translateY(-64px);
+      animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
+    }
+    55% {
+      opacity: 1;
+      transform: translateY(0) scale(1.05, 0.93);
+      animation-timing-function: var(--ease-out-expo);
+    }
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+/* Dentro de camadas, para que as classes utilitárias possam ajustar cada caso */
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+    scroll-padding-top: 1.5rem;
+    scrollbar-color: var(--color-tinta) var(--color-parede);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background: var(--color-parede);
+    color: var(--color-ink);
+    caret-color: var(--color-livre);
+    font-family: var(--font-sans);
+  }
+
+  ::selection {
+    background: var(--color-gratis);
+    color: var(--color-ink);
+  }
+
+  /* Anel duplo: aparece tanto na parede clara quanto na barra verde */
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px #fff;
+  }
+
+  a {
+    text-underline-offset: 4px;
+  }
+
+  a,
+  button {
+    touch-action: manipulation;
+  }
+}
+
+@layer components {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Parede, barra de tinta e piso, medidos pela largura da cadeira (--cadeira) */
+  .sala {
+    --cadeira: clamp(116px, 13.4vw, 202px);
+    --barra: 0.19; /* onde a tinta começa, em larguras de cadeira */
+    background: linear-gradient(
+      to bottom,
+      transparent 0 calc(var(--cadeira) * var(--barra)),
+      var(--color-tinta) calc(var(--cadeira) * var(--barra)) calc(var(--cadeira) * 1.8),
+      var(--color-piso) calc(var(--cadeira) * 1.8)
+    );
+  }
+
+  .objeto {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .objeto {
+    animation: none !important;
+  }
+}

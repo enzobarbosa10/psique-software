@@ -1,0 +1,418 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-24T14:30:00Z",
+  "title": "Design System: Psique",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "neutral",
+        "displayName": "Verde-Tinta",
+        "canonical": "#10302a",
+        "tonalRamp": [
+          "#19342f",
+          "#246055",
+          "#358d7c",
+          "#46b9a3",
+          "#72cab9",
+          "#9fdbcf",
+          "#c8eae4",
+          "#eef7f5"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Verde-Tinta Suave",
+        "canonical": "#3b554d",
+        "tonalRamp": [
+          "#212b28",
+          "#384d46",
+          "#517167",
+          "#6b9487",
+          "#8eaea4",
+          "#b2c7c1",
+          "#d3dfdb",
+          "#f1f4f3"
+        ]
+      },
+      "parede": {
+        "role": "neutral",
+        "displayName": "Parede",
+        "canonical": "#f4f8f5",
+        "tonalRamp": [
+          "#202c23",
+          "#35503c",
+          "#4e7457",
+          "#669973",
+          "#8bb194",
+          "#afcab6",
+          "#d1e0d5",
+          "#f0f4f1"
+        ]
+      },
+      "tinta": {
+        "role": "primary",
+        "displayName": "Tinta a Óleo",
+        "canonical": "#0c6a50",
+        "tonalRamp": [
+          "#113c30",
+          "#137258",
+          "#1ba680",
+          "#24dba8",
+          "#59e4bd",
+          "#8decd2",
+          "#bdf4e5",
+          "#ebf9f5"
+        ]
+      },
+      "tinta-clara": {
+        "role": "primary",
+        "displayName": "Tinta Clara",
+        "canonical": "#cfe6dc",
+        "tonalRamp": [
+          "#1e2f27",
+          "#2f5545",
+          "#457c64",
+          "#5ba484",
+          "#83baa2",
+          "#aad0bf",
+          "#cee4da",
+          "#eff5f3"
+        ]
+      },
+      "piso": {
+        "role": "neutral",
+        "displayName": "Piso",
+        "canonical": "#d3ddd6",
+        "tonalRamp": [
+          "#232a25",
+          "#3b4a3f",
+          "#566c5c",
+          "#718e7a",
+          "#93a99a",
+          "#b5c4ba",
+          "#d4ddd7",
+          "#f1f3f2"
+        ]
+      },
+      "piso-fundo": {
+        "role": "neutral",
+        "displayName": "Piso Fundo",
+        "canonical": "#b9c7be",
+        "tonalRamp": [
+          "#232925",
+          "#3c4940",
+          "#576b5e",
+          "#738c7c",
+          "#94a89b",
+          "#b6c3bb",
+          "#d5ddd8",
+          "#f1f3f2"
+        ]
+      },
+      "livre": {
+        "role": "secondary",
+        "displayName": "Laranja Livre",
+        "canonical": "#f2552c",
+        "tonalRamp": [
+          "#3e180f",
+          "#77230e",
+          "#ae3414",
+          "#e5441a",
+          "#eb7151",
+          "#f19e88",
+          "#f7c7ba",
+          "#faeeea"
+        ]
+      },
+      "ocupada": {
+        "role": "secondary",
+        "displayName": "Rosa Ocupada",
+        "canonical": "#f6a3bb",
+        "tonalRamp": [
+          "#3c101d",
+          "#73112e",
+          "#a91943",
+          "#de2158",
+          "#e65680",
+          "#ee8ca8",
+          "#f5bccd",
+          "#faebef"
+        ]
+      },
+      "gratis": {
+        "role": "secondary",
+        "displayName": "Amarelo Grátis",
+        "canonical": "#f8c42e",
+        "tonalRamp": [
+          "#3f320d",
+          "#7a5d0a",
+          "#b2880f",
+          "#ebb414",
+          "#f0c64d",
+          "#f5d885",
+          "#f9e8b9",
+          "#fbf6ea"
+        ]
+      },
+      "objeto": {
+        "role": "secondary",
+        "displayName": "Azul Objeto",
+        "canonical": "#2459c9",
+        "tonalRamp": [
+          "#142039",
+          "#19336c",
+          "#244b9e",
+          "#3063cf",
+          "#6188db",
+          "#93aee6",
+          "#c1d0f1",
+          "#ecf0f8"
+        ]
+      },
+      "placeholder": {
+        "role": "neutral",
+        "displayName": "Texto de Campo",
+        "canonical": "#4c6660",
+        "tonalRamp": [
+          "#222a28",
+          "#3a4b47",
+          "#546e68",
+          "#6f9089",
+          "#91aba5",
+          "#b4c5c1",
+          "#d4dedb",
+          "#f1f4f3"
+        ]
+      },
+      "erro": {
+        "role": "neutral",
+        "displayName": "Erro",
+        "canonical": "#9c1c15",
+        "tonalRamp": [
+          "#3b1412",
+          "#701a15",
+          "#a3251e",
+          "#d73128",
+          "#e1625c",
+          "#ea948f",
+          "#f3c1be",
+          "#f9eceb"
+        ]
+      },
+      "erro-borda": {
+        "role": "neutral",
+        "displayName": "Borda de Erro",
+        "canonical": "#b3261e",
+        "tonalRamp": [
+          "#391513",
+          "#6d1c18",
+          "#9f2923",
+          "#d1362e",
+          "#dc6760",
+          "#e79792",
+          "#f1c3c0",
+          "#f9edec"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "Branco",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#262626",
+          "#424242",
+          "#616161",
+          "#808080",
+          "#9e9e9e",
+          "#bdbdbd",
+          "#d9d9d9",
+          "#f2f2f2"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "display",
+        "purpose": "Título da página."
+      },
+      "headline": {
+        "displayName": "headline",
+        "purpose": "Título de seção no computador."
+      },
+      "headline-tablet": {
+        "displayName": "headline-tablet",
+        "purpose": "Título de seção no tablet."
+      },
+      "headline-mobile": {
+        "displayName": "headline-mobile",
+        "purpose": "Título de seção no celular."
+      },
+      "price": {
+        "displayName": "price",
+        "purpose": "Preço do plano Grátis."
+      },
+      "chair-time": {
+        "displayName": "chair-time",
+        "purpose": "Horário no encosto da cadeira."
+      },
+      "wordmark": {
+        "displayName": "wordmark",
+        "purpose": "Nome da marca."
+      },
+      "title": {
+        "displayName": "title",
+        "purpose": "Passo do percurso."
+      },
+      "subtitle": {
+        "displayName": "subtitle",
+        "purpose": "Item de lista e pergunta."
+      },
+      "body": {
+        "displayName": "body",
+        "purpose": "Texto corrido."
+      },
+      "small": {
+        "displayName": "small",
+        "purpose": "Texto compacto."
+      },
+      "note": {
+        "displayName": "note",
+        "purpose": "Aviso de formulário."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "cair",
+        "value": "460ms, queda com cubic-bezier(0.5,0,0.9,0.6) e acomodação com cubic-bezier(0.16,1,0.3,1)",
+        "purpose": "Objeto que chega na cadeira."
+      },
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Abrir menu e perguntas."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botão principal",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ação principal da página.",
+      "html": "<button class=\"ds-btn\">Entrar na lista de espera</button>",
+      "css": ".ds-btn{font-family:'Hanken Grotesk',sans-serif;min-height:56px;padding:0 24px;border:0;border-radius:10px;background:#10302a;color:#fff;font-size:18px;font-weight:700;transition:background-color .15s}.ds-btn:hover,.ds-btn:active{background:#0c6a50}.ds-btn:focus-visible{outline:3px solid #10302a;outline-offset:3px;box-shadow:0 0 0 3px #fff}"
+    },
+    {
+      "name": "Ação da cadeira",
+      "kind": "button",
+      "refersTo": "seat-action",
+      "description": "Marca um horário livre.",
+      "html": "<button class=\"ds-seat\">Marcar</button>",
+      "css": ".ds-seat{font-family:'Hanken Grotesk',sans-serif;min-height:44px;padding:0 16px;border:2px solid #10302a;border-radius:10px;background:#fff;color:#10302a;font-size:17px;font-weight:700}.ds-seat:hover,.ds-seat:active{background:#10302a;color:#fff}.ds-seat:focus-visible{outline:3px solid #10302a;outline-offset:3px;box-shadow:0 0 0 3px #fff}"
+    },
+    {
+      "name": "Cadeira marcada",
+      "kind": "button",
+      "refersTo": "seat-action-booked",
+      "description": "Estado depois de marcar.",
+      "html": "<button class=\"ds-seat-on\" aria-pressed=\"true\">Marcado</button>",
+      "css": ".ds-seat-on{font-family:'Hanken Grotesk',sans-serif;min-height:44px;padding:0 16px;border:2px solid #10302a;border-radius:10px;background:#f6a3bb;color:#10302a;font-size:17px;font-weight:700}.ds-seat-on:focus-visible{outline:3px solid #10302a;outline-offset:3px;box-shadow:0 0 0 3px #fff}"
+    },
+    {
+      "name": "Campo de e-mail",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Entrada de texto.",
+      "html": "<input class=\"ds-input\" type=\"email\" aria-label=\"Seu e-mail\" placeholder=\"Seu e-mail\">",
+      "css": ".ds-input{font-family:'Hanken Grotesk',sans-serif;min-height:56px;padding:0 16px;border:2px solid #10302a;border-radius:10px;background:#fff;color:#10302a;font-size:18px}.ds-input::placeholder{color:#4c6660}.ds-input:focus-visible{outline:3px solid #10302a;outline-offset:3px;box-shadow:0 0 0 3px #fff}"
+    },
+    {
+      "name": "Confirmação",
+      "kind": "custom",
+      "refersTo": "confirmation",
+      "description": "Substitui o formulário depois do envio.",
+      "html": "<div class=\"ds-ok\"><strong>Seu lugar está guardado.</strong><br>Vamos avisar quando o Psique abrir.</div>",
+      "css": ".ds-ok{font-family:'Hanken Grotesk',sans-serif;padding:16px 20px;border-radius:10px;background:#f8c42e;color:#10302a}.ds-ok strong{font-family:Gabarito,sans-serif;font-size:20px}"
+    },
+    {
+      "name": "Navegação",
+      "kind": "nav",
+      "refersTo": "ink",
+      "description": "Links do cabeçalho.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\">Como funciona</a><a href=\"#\">Sigilo</a></nav>",
+      "css": ".ds-nav{display:flex;gap:36px}.ds-nav a{font-family:'Hanken Grotesk',sans-serif;font-size:17px;font-weight:600;color:#10302a;text-decoration:none}.ds-nav a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}.ds-nav a:focus-visible{outline:3px solid #10302a;outline-offset:3px;box-shadow:0 0 0 3px #fff}"
+    },
+    {
+      "name": "Cadeiras da sala de espera",
+      "kind": "custom",
+      "refersTo": "livre",
+      "description": "Rosa é ocupada, laranja é livre.",
+      "html": "<div class=\"ds-room\"><svg class=\"ds-chair\" viewBox=\"0 0 202 378\" aria-hidden=\"true\"><path d=\"M52 236 40 372M150 236 162 372\" stroke=\"#10302a\" stroke-width=\"7\" stroke-linecap=\"round\"/><path class=\"ds-taken\" d=\"M34 34Q36 8 62 6Q101 0 140 6Q166 8 168 34L176 150Q178 176 150 178L52 178Q24 176 26 150Z\"/><path class=\"ds-taken\" d=\"M20 182Q22 166 40 166L162 166Q180 166 182 182L188 218Q190 242 164 242L38 242Q12 242 14 218Z\"/><text x=\"101\" y=\"62\" text-anchor=\"middle\">08:00</text></svg><svg class=\"ds-chair\" viewBox=\"0 0 202 378\" aria-hidden=\"true\"><path d=\"M52 236 40 372M150 236 162 372\" stroke=\"#10302a\" stroke-width=\"7\" stroke-linecap=\"round\"/><path class=\"ds-free\" d=\"M34 34Q36 8 62 6Q101 0 140 6Q166 8 168 34L176 150Q178 176 150 178L52 178Q24 176 26 150Z\"/><path class=\"ds-free\" d=\"M20 182Q22 166 40 166L162 166Q180 166 182 182L188 218Q190 242 164 242L38 242Q12 242 14 218Z\"/><text x=\"101\" y=\"62\" text-anchor=\"middle\">09:00</text></svg></div>",
+      "css": ".ds-room{display:flex;gap:24px;padding:0 20px;background:linear-gradient(#f4f8f5 0 23px,#0c6a50 23px 216px,#d3ddd6 216px)}.ds-chair{width:120px}.ds-taken{fill:#f6a3bb}.ds-free{fill:#f2552c}.ds-chair text{font:700 36px Gabarito,sans-serif;fill:#10302a}"
+    }
+  ],
+  "narrative": {
+    "northStar": "A Sala de Espera",
+    "overview": "O consultório brasileiro de parede em duas cores: clara em cima, barra de tinta a óleo verde embaixo, piso cinza-esverdeado. Encostadas na barra, cadeiras de concha. Cada cadeira é um horário da semana, e a vazia é a que o paciente pode marcar.\n\nQuem ocupa a cadeira nunca aparece. Fica só um objeto: uma bolsa, uns livros, um guarda-chuva. É o sigilo virando desenho, e por isso não há pessoas ilustradas nem fotos de gente.\n\nO sistema substitui o visual lavanda com cartões iguais. A cor é chapada e ocupa áreas inteiras da página.",
+    "keyCharacteristics": [
+      "Áreas de cor de ponta a ponta, sem sombra",
+      "Títulos grandes e pesados, alinhados à esquerda",
+      "Cor com função: laranja é livre, rosa é ocupado, amarelo é grátis",
+      "Um só movimento próprio: o objeto que cai na cadeira"
+    ],
+    "rules": [
+      {
+        "name": "The Cadeira Rule",
+        "body": "Laranja quer dizer livre e rosa quer dizer ocupado. A mesma leitura vale em cadeiras, agenda e link.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink On Color Rule",
+        "body": "Sobre laranja, rosa e amarelo o texto é sempre #10302a. Sobre laranja, só em tamanho grande e negrito.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "Títulos, botões e rótulos usam maiúscula só no começo da frase. Não há rótulo pequeno acima de título.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Rule",
+        "body": "Preços e horários em coluna usam algarismos tabulares.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "mostrar ocupação com um objeto (bolsa, livros, mochila, guarda-chuva), nunca com uma pessoa.",
+      "levar as áreas de cor até as bordas da tela.",
+      "animar o objeto que chega na cadeira (460ms) e desligar isso com movimento reduzido.",
+      "marcar dados de demonstração como exemplo."
+    ],
+    "donts": [
+      "usar sombra ou degradê suave; o degradê da `.sala` só desenha faixas de borda seca.",
+      "usar laranja para algo que não esteja livre ou disponível, exceto a porta da seção de sigilo.",
+      "repetir cartões iguais de ícone, título e texto.",
+      "publicar depoimento, número ou pessoa inventados."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "31d35b42f0347ace1b97f3723f4149d3e1f1e4a1a96e31e34fad6725787d25c0"
+  }
+}

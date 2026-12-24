@@ -1,0 +1,7 @@
+.env*
+!.env.example
+.next-dev.log
+.playwright-mcp
+.impeccable/review
+.impeccable/mocks
+*.tsbuildinfo
