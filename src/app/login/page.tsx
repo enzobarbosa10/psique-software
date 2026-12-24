@@ -1,4 +1,4 @@
-// Entrada do sistema. Não tem link em nenhuma página: só quem recebeu o endereço chega aqui.
+// Entrada do sistema, com link no topo da landing.
 // As contas são criadas por quem administra (npm run acesso), então não há "criar conta" nem "esqueci a senha".
 import { Suspense } from "react";
 import { entrar } from "@/actions/auth";

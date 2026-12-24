@@ -71,7 +71,7 @@ Para receber um e-mail a cada feedback, crie uma conta gratuita no Resend e cada
 
 ## Acessos ao sistema
 
-O sistema abre em `/login`, com usuário e senha. Não há link para ele na landing e não há cadastro aberto:
+O sistema abre em `/login`, com usuário e senha. O botão “Entrar” da landing leva até ele. Não há cadastro aberto:
 quem cria os acessos é você, pelo terminal (precisa da `SUPABASE_SERVICE_ROLE_KEY` no `.env.local`).
 
 ```bash

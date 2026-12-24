@@ -35,12 +35,12 @@ export default function Home() {
       </a>
 
       <header className="relative z-40">
-        <div className={`${shell} flex h-[72px] items-center gap-9 lg:h-[88px]`}>
+        <div className={`${shell} flex h-[72px] items-center gap-4 md:gap-6 lg:h-[88px] lg:gap-9`}>
           <Link href="/" translate="no" className="mr-auto font-display text-[30px] font-extrabold tracking-[-0.03em]">
             {SITE.name}
           </Link>
           <nav aria-label="Principal" className="hidden md:block">
-            <ul className="flex gap-9 text-[17px] font-semibold">
+            <ul className="flex gap-6 whitespace-nowrap text-[17px] font-semibold lg:gap-9">
               {nav.map((n) => (
                 <li key={n.href}>
                   <a href={n.href} className="py-3 decoration-2 hover:underline">
@@ -50,11 +50,12 @@ export default function Home() {
               ))}
             </ul>
           </nav>
-          {SITE.launched && (
-            <Link href="/entrar" className="py-3 text-[17px] font-semibold underline decoration-2">
-              Entrar
-            </Link>
-          )}
+          <Link
+            href="/login"
+            className="inline-flex min-h-11 items-center rounded-controle bg-ink px-5 text-[17px] font-bold text-white transition-colors duration-150 hover:bg-tinta"
+          >
+            Entrar
+          </Link>
           <MobileMenu items={mobileNav} />
         </div>
       </header>
