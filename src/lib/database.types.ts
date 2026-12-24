@@ -119,6 +119,11 @@ export type Database = {
         Opt<Omit<Disponibilidade, "id">, "profissional_id">,
         [ParaProf<"disponibilidade">]
       >;
+      feedbacks: Table<
+        { criado_em: string; id: number; mensagem: string; pagina: string | null; profissional_id: string; tipo: string },
+        { mensagem: string; pagina?: string | null; tipo: string },
+        [ParaProf<"feedbacks">]
+      >;
       lista_de_espera: Table<{ criado_em: string; email: string; id: number }, { email: string; criado_em?: string }>;
       pacientes: Table<
         Paciente,

@@ -74,7 +74,7 @@ export function Semana({ dias, hoje }: { dias: Dia[]; hoje: string }) {
             <h2 className="sr-only lg:hidden">{d.titulo}</h2>
             {d.itens.length === 0 ? (
               <p className="rounded-[14px] border border-linha bg-white/60 px-4 py-6 text-center text-[15px] text-ink-soft">
-                Sem atendimento neste dia.
+                Nenhuma sessão nem horário livre neste dia.
               </p>
             ) : (
               <ul className="space-y-1.5">

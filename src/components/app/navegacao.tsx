@@ -3,7 +3,7 @@
 // Menu do sistema: abas no rodapé do celular (alcance do polegar) e links no topo do computador.
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CalendarDays, Settings, Users, Wallet } from "lucide-react";
+import { CalendarDays, MessageSquare, Settings, Users, Wallet } from "lucide-react";
 
 export const ITENS = [
   { href: "/app", rotulo: "Agenda", Icone: CalendarDays },
@@ -38,6 +38,20 @@ export function NavTopo() {
         );
       })}
     </ul>
+  );
+}
+
+// Leva para o feedback dizendo de qual tela a pessoa veio, sem o código do paciente ou da sessão
+export function LinkFeedback() {
+  const tela = usePathname().replace(/[0-9a-f]{8}-[0-9a-f-]{27}/gi, "[id]");
+  return (
+    <Link
+      href={tela === "/app/feedback" ? tela : `/app/feedback?de=${encodeURIComponent(tela)}`}
+      className="inline-flex min-h-11 items-center gap-2 rounded-controle px-3 text-[15px] font-semibold text-ink-soft hover:bg-tinta-clara hover:text-ink"
+    >
+      <MessageSquare aria-hidden className="size-[18px]" />
+      Feedback
+    </Link>
   );
 }
 

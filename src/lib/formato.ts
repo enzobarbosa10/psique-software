@@ -54,6 +54,13 @@ export const FORMAS: Record<string, string> = {
   outro: "Outro",
 };
 
+export const TIPOS_FEEDBACK: Record<string, string> = {
+  problema: "Problema",
+  ideia: "Ideia",
+  duvida: "Dúvida",
+  elogio: "Elogio",
+};
+
 // Primeira letra maiúscula ("quarta-feira" -> "Quarta-feira")
 export function maiuscula(s: string) {
   return s.charAt(0).toUpperCase() + s.slice(1);

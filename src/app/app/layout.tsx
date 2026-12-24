@@ -5,7 +5,7 @@ import Link from "next/link";
 import { LogOut } from "lucide-react";
 import { SITE } from "@/config/site";
 import { sair } from "@/actions/auth";
-import { NavRodape, NavTopo } from "@/components/app/navegacao";
+import { LinkFeedback, NavRodape, NavTopo } from "@/components/app/navegacao";
 
 export const metadata ={ title: { default: "Agenda", template: `%s | ${SITE.name}` }, robots: { index: false } };
 
@@ -19,7 +19,7 @@ export default function AppLayout({ children }: LayoutProps<"/app">) {
         Pular para o conteúdo
       </a>
       <header className="sticky top-0 z-30 border-b border-linha bg-parede/95 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-5">
+        <div className="mx-auto flex h-16 max-w-6xl items-center gap-1 px-5 md:gap-6">
           <Link href="/app" translate="no" className="mr-auto font-display text-[26px] font-extrabold tracking-[-0.03em]">
             {SITE.name}
           </Link>
@@ -28,6 +28,9 @@ export default function AppLayout({ children }: LayoutProps<"/app">) {
               <NavTopo />
             </Suspense>
           </nav>
+          <Suspense>
+            <LinkFeedback />
+          </Suspense>
           <form action={sair}>
             <button
               type="submit"

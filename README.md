@@ -42,7 +42,7 @@ No painel do Supabase, em **Authentication**:
 1. Crie um repositório no GitHub e envie o projeto (`git push`).
 2. Em vercel.com, clique em **Add New → Project** e importe o repositório. A Vercel detecta o Next.js sozinha.
 3. Em **Settings → Environment Variables**, cadastre as variáveis do `.env.example` que estiver usando.
-4. Cada `git push` na branch `main` publica uma nova versão. Outras branches geram links de prévia.
+4. Hoje o projeto não está ligado ao GitHub na Vercel, então `git push` não publica: use `vercel --prod`. Para publicar a cada push, conecte o repositório em **Settings → Git**.
 
 Observação: o plano gratuito da Vercel (Hobby) é para uso não comercial. Quando o Psique começar a cobrar, os termos pedem o plano Pro.
 
@@ -57,11 +57,17 @@ Observação: o plano gratuito da Vercel (Hobby) é para uso não comercial. Qua
 - `src/components/app/`: peças visuais do sistema
 - `src/components/landing/`: peças da landing (sala de espera interativa, cadeira, lista de espera, FAQ, menu)
 - `src/app/actions.ts`: grava os e-mails da lista de espera no Supabase
-- `supabase/migrations/`: tabelas do banco, regras de acesso (RLS) as duas funções públicas do link de agendamento e a que grava na lista de espera
+- `supabase/migrations/`: tabelas do banco, regras de acesso (RLS), as duas funções públicas do link de agendamento e a que grava na lista de espera
 - `src/content/landing.ts`: todos os textos da landing
 - `src/config/site.ts`: nome, contatos, preço e o interruptor `launched`
 - `src/app/globals.css`: cores, fontes e curvas de animação (tokens)
 - `PRODUCT.md` e `DESIGN.md`: decisões de produto e de visual
+
+## Feedback
+
+O botão **Feedback**, no topo do sistema, grava na tabela `feedbacks` (leia no painel do Supabase, em **Table Editor**).
+Para receber um e-mail a cada feedback, crie uma conta gratuita no Resend e cadastre `RESEND_API_KEY` e
+`FEEDBACK_EMAIL` (o e-mail da conta do Resend) na Vercel. Sem elas, o feedback é salvo sem aviso.
 
 ## Acessos ao sistema
 

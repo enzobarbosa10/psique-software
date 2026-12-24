@@ -7,7 +7,7 @@ import { sair } from "@/actions/auth";
 import { Copiar } from "@/components/app/copiar";
 import { Enviar, Formulario } from "@/components/app/formulario";
 import { Cabecalho, Campo, CampoEscolha, CampoTexto, Cartao, EmBreve, botao } from "@/components/app/ui";
-import { SITE, SITE_URL } from "@/config/site";
+import { SITE_URL } from "@/config/site";
 import { perfil, sessao } from "@/lib/auth";
 import { FUSOS } from "@/lib/datas";
 import { valorCampo } from "@/lib/formato";
@@ -241,7 +241,11 @@ export default async function Page() {
               </form>
             </div>
             <p className="mt-4 text-sm text-ink-soft">
-              Para excluir a conta e os dados, escreva para o suporte do {SITE.name}.
+              Para excluir a conta e os dados,{" "}
+              <Link href="/app/feedback?de=/app/ajustes" className="font-semibold underline">
+                peça pelo feedback
+              </Link>
+              .
             </p>
           </Cartao>
         </div>
