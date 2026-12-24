@@ -9,7 +9,7 @@ export default function NotFound() {
         Este endereço não existe ou não está aceitando agendamentos agora. Confira o link com quem enviou.
       </p>
       <Link href="/" className="mt-6 font-semibold underline">
-        Conhecer o {SITE.name}
+        Conhecer a {SITE.name}
       </Link>
     </main>
   );

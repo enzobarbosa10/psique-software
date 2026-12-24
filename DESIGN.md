@@ -1,5 +1,5 @@
 ---
-name: Psique
+name: Soleira
 description: A semana da psicóloga como uma sala de espera. Cada cadeira é um horário; cadeira vazia é horário livre.
 colors:
   ink: "#10302a"
@@ -123,7 +123,7 @@ components:
     padding: "20px"
 ---
 
-# Design System: Psique
+# Design System: Soleira
 
 ## Overview
 

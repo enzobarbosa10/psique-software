@@ -23,7 +23,7 @@ export function WaitlistForm() {
     return (
       <div ref={doneRef} tabIndex={-1} role="status" className="rounded-controle bg-gratis px-5 py-4 text-ink">
         <p className="font-display text-xl font-bold">Seu lugar está guardado.</p>
-        <p className="mt-1 break-words">Vamos avisar em {state.email} quando o Psique abrir.</p>
+        <p className="mt-1 break-words">Vamos avisar em {state.email} quando a Soleira abrir.</p>
       </div>
     );
 

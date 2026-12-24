@@ -1,4 +1,4 @@
-// Landing page (página de vendas) do Psique: a semana como sala de espera.
+// Landing page (página de vendas) da Soleira: a semana como sala de espera.
 import Link from "next/link";
 import { SITE, brl, whatsappLink } from "@/config/site";
 import { features, trust, faq, testimonials, type Feature } from "@/content/landing";
@@ -85,7 +85,7 @@ export default function Home() {
           <div className={shell}>
             <SectionTitle id="como-funciona">Uma sessão, do link ao pagamento</SectionTitle>
             <p className="mt-4 max-w-[56ch] text-lg leading-relaxed text-ink-soft">
-              Como vai ser uma terça-feira às 14:00 com o {SITE.name}. Nomes e valores são de exemplo.
+              Como vai ser uma terça-feira às 14:00 com a {SITE.name}. Nomes e valores são de exemplo.
             </p>
             <Journey />
           </div>
@@ -177,7 +177,7 @@ export default function Home() {
             <p className="mb-7 mt-4 max-w-[48ch] text-lg leading-relaxed">
               {SITE.launched
                 ? "Crie a conta, defina seus horários e mande o link para o primeiro paciente."
-                : "Deixe seu e-mail e avisamos no dia em que o Psique abrir."}
+                : "Deixe seu e-mail e avisamos no dia em que a Soleira abrir."}
             </p>
             <Signup />
           </div>
@@ -192,7 +192,7 @@ export default function Home() {
       <footer className="bg-piso pb-24 pt-6 sm:pb-10">
         <div className={`${shell} flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between`}>
           <p>
-            © <CurrentYear /> {SITE.name}. Feito para psicólogas no Brasil.
+            © <CurrentYear /> {SITE.name}. Feita para psicólogas no Brasil.
           </p>
           <ul className="flex gap-7 font-semibold">
             <li><Link href="/privacidade" className="inline-block py-2 hover:underline">Privacidade</Link></li>

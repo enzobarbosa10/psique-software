@@ -45,7 +45,7 @@ export const features: Feature[] = [
   {
     id: "sala",
     title: "Sala virtual",
-    text: `Atenda por vídeo direto do ${SITE.name}. O paciente entra pelo navegador, sem instalar nada.`,
+    text: `Atenda por vídeo direto da ${SITE.name}. O paciente entra pelo navegador, sem instalar nada.`,
     plan: "free",
     available: false,
   },
@@ -123,7 +123,7 @@ export const journey = [
     id: "sala",
     when: "Ter., 14:00",
     title: "Você atende",
-    text: "No consultório ou na sala virtual, por vídeo direto do Psique, sem instalar nada.",
+    text: "No consultório ou na sala virtual, por vídeo direto da Soleira, sem instalar nada.",
   },
   {
     id: "prontuario",
@@ -144,8 +144,8 @@ export const testimonials: { text: string; author: string }[] = [];
 
 export const faq = [
   {
-    q: `Já posso usar o ${SITE.name}?`,
-    a: "Ainda não. O sistema está em construção, e esta página mostra o que ele vai oferecer na abertura e depois dela. Entre na lista de espera e avisamos por e-mail quando abrir.",
+    q: `Já posso usar a ${SITE.name}?`,
+    a: `Ainda não. O sistema está em construção, e esta página mostra o que a ${SITE.name} vai oferecer na abertura e depois dela. Entre na lista de espera e avisamos por e-mail quando abrir.`,
   },
   {
     q: "O plano grátis vai ser grátis mesmo?",
@@ -165,11 +165,11 @@ export const faq = [
   },
   {
     q: "Vai funcionar no celular?",
-    a: `Vai. O ${SITE.name} está sendo feito primeiro para a tela do celular, e funciona também no computador, direto no navegador. Não precisa instalar aplicativo.`,
+    a: `Vai. A ${SITE.name} está sendo feita primeiro para a tela do celular, e funciona também no computador, direto no navegador. Não precisa instalar aplicativo.`,
   },
   {
-    q: `O ${SITE.name} vai substituir minhas obrigações de registro com o CFP?`,
-    a: `Não. O ${SITE.name} vai ajudar a manter seus registros organizados. A responsabilidade técnica pelo conteúdo do prontuário continua sendo sua, conforme as normas do Conselho Federal de Psicologia.`,
+    q: `A ${SITE.name} vai substituir minhas obrigações de registro com o CFP?`,
+    a: `Não. A ${SITE.name} vai ajudar a manter seus registros organizados. A responsabilidade técnica pelo conteúdo do prontuário continua sendo sua, conforme as normas do Conselho Federal de Psicologia.`,
   },
   {
     q: "Vou poder cancelar o Pro quando quiser?",

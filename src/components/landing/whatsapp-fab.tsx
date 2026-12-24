@@ -22,7 +22,7 @@ export function WhatsAppFab({ href }: { href: string }) {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Falar com o Psique no WhatsApp (abre em nova aba)"
+      aria-label="Falar com a Soleira no WhatsApp (abre em nova aba)"
       aria-hidden={!visible}
       tabIndex={visible ? 0 : -1}
       data-visible={visible}

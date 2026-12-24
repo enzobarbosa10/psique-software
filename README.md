@@ -1,4 +1,4 @@
-# Psique
+# Soleira
 
 SaaS para psicólogas organizarem a rotina clínica. Um único projeto Next.js com a landing page e o sistema.
 
@@ -44,7 +44,7 @@ No painel do Supabase, em **Authentication**:
 3. Em **Settings → Environment Variables**, cadastre as variáveis do `.env.example` que estiver usando.
 4. Hoje o projeto não está ligado ao GitHub na Vercel, então `git push` não publica: use `vercel --prod`. Para publicar a cada push, conecte o repositório em **Settings → Git**.
 
-Observação: o plano gratuito da Vercel (Hobby) é para uso não comercial. Quando o Psique começar a cobrar, os termos pedem o plano Pro.
+Observação: o plano gratuito da Vercel (Hobby) é para uso não comercial. Quando a Soleira começar a cobrar, os termos pedem o plano Pro.
 
 ## Onde está cada coisa
 
@@ -82,3 +82,13 @@ npm run acesso -- remover ana.souza                            # apaga a conta e
 ```
 
 Depois de entrar, a pessoa pode trocar a própria senha em Ajustes.
+
+### Trocar o domínio interno das contas (uma vez só)
+
+Por dentro, cada usuário é um e-mail. As contas antigas usam `@usuarios.psique.app`, domínio de outra empresa;
+as novas usam `@usuarios.soleira.invalid`, que ninguém pode registrar. Faça nesta ordem, antes de ligar o SMTP:
+
+1. Publique esta versão do site: ela aceita os dois domínios no login.
+2. `npm run acesso -- migrar` mostra o que vai mudar, sem alterar nada.
+3. `npm run acesso -- migrar --confirmar` faz a troca. Usuário, senha e dados continuam iguais.
+4. Entre no site para conferir e só então apague `DOMINIO_ANTIGO` e seus usos no código.

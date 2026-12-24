@@ -14,7 +14,7 @@ type SiteConfig = {
 
 export const SITE: SiteConfig = {
   // Nome do produto (aparece no logo, títulos e textos)
-  name: "Psique",
+  name: "Soleira",
   // Título principal da página e da imagem de compartilhamento
   headline: "O paciente escolhe o horário. Você só abre a porta.",
   // Frase curta usada no <title> e no compartilhamento
@@ -26,7 +26,7 @@ export const SITE: SiteConfig = {
   launched: false,
   // WhatsApp comercial, só números, com DDI 55 + DDD. Vazio = os links ficam escondidos.
   whatsapp: "",
-  whatsappMessage: "Olá! Tenho uma dúvida sobre o Psique.",
+  whatsappMessage: "Olá! Tenho uma dúvida sobre a Soleira.",
   // Plano Pro
   proPrice: 49,
   trialDays: 7,

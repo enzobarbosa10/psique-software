@@ -44,7 +44,7 @@ async function avisar(tipo: string, nome: string) {
         // Remetente de teste do Resend: só entrega para o e-mail dono da conta do Resend
         from: `${SITE.name} <onboarding@resend.dev>`,
         to: [para],
-        subject: `Novo feedback no ${SITE.name}: ${tipo}`,
+        subject: `Novo feedback na ${SITE.name}: ${tipo}`,
         text: `${nome || "Alguém"} enviou um feedback (${tipo}).\n\nLeia na tabela "feedbacks":\nhttps://supabase.com/dashboard/project/${projeto}/editor`,
       }),
       signal: AbortSignal.timeout(8000),

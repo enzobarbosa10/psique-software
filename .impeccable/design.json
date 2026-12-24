@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generatedAt": "2026-12-24T14:30:00Z",
-  "title": "Design System: Psique",
+  "title": "Design System: Soleira",
   "extensions": {
     "colorMeta": {
       "ink": {
@@ -346,7 +346,7 @@
       "kind": "custom",
       "refersTo": "confirmation",
       "description": "Substitui o formulário depois do envio.",
-      "html": "<div class=\"ds-ok\"><strong>Seu lugar está guardado.</strong><br>Vamos avisar quando o Psique abrir.</div>",
+      "html": "<div class=\"ds-ok\"><strong>Seu lugar está guardado.</strong><br>Vamos avisar quando a Soleira abrir.</div>",
       "css": ".ds-ok{font-family:'Hanken Grotesk',sans-serif;padding:16px 20px;border-radius:10px;background:#f8c42e;color:#10302a}.ds-ok strong{font-family:Gabarito,sans-serif;font-size:20px}"
     },
     {

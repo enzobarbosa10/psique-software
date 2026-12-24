@@ -5,7 +5,7 @@ primary_target: "src/app/page.tsx"
 related_targets: []
 ---
 
-Scope: landing page do Psique (rota /). Mode: Persuade.
+Scope: landing page da Soleira (rota /). Mode: Persuade.
 Audience: psicólogas autônomas no Brasil, no celular entre sessões.
 Job: entender que o paciente marca sozinho e que o essencial é grátis, e deixar o e-mail na lista de espera.
 Problem reported by the user: o site anterior não convence.
