@@ -36,8 +36,8 @@ export function WaitingRoom() {
   }
 
   return (
-    <section id="sala" aria-label="Exemplo: uma semana de atendimentos em cadeiras" className="sala pb-7">
-      <ul className="mx-auto flex max-w-[1440px] snap-x scroll-px-5 justify-between gap-5 overflow-x-auto px-5 [scrollbar-width:none] sm:px-10">
+    <section id="sala" aria-label="Exemplo: uma semana de atendimentos em cadeiras" className="sala pb-7 md:[--cadeira:clamp(100px,13.4vw,202px)]">
+      <ul className="mx-auto flex max-w-[1440px] snap-x scroll-px-5 justify-between gap-5 overflow-x-auto md:gap-2 lg:gap-5 px-5 [scrollbar-width:none] sm:px-10">
         {times.map((time, i) => {
           const taken = current.seats[i];
           const isMine = booked.includes(`${day}-${i}`);
@@ -99,7 +99,7 @@ export function WaitingRoom() {
                 setDay(i);
                 setMessage("");
               }}
-              className={`min-h-11 flex-1 rounded-controle px-4 font-display text-lg font-bold transition-colors duration-150 lg:flex-none ${
+              className={`min-h-11 flex-1 rounded-controle px-2 font-display sm:px-4 text-lg font-bold transition-colors duration-150 lg:flex-none ${
                 i === day ? "bg-ink text-white" : "hover:bg-piso-fundo"
               }`}
             >

@@ -78,93 +78,64 @@ export default async function Page({ params }: PageProps<"/app/pacientes/[id]">)
         }
       />
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start">
-        <div className="space-y-4">
-          <Cartao titulo="Contato">
-            {p.telefone || p.email ? (
-              <ul className="space-y-1">
-                {p.telefone && (
-                  <li className="flex flex-wrap gap-2">
-                    <a href={`tel:${p.telefone.replace(/[^\d+]/g, "")}`} className={`${botao.secundario} tabular min-h-11 px-3.5`}>
-                      <Phone aria-hidden className="size-[18px]" /> {p.telefone}
+      {/* No celular e no tablet o prontuário vem logo depois do contato; no computador fica na coluna da direita */}
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:grid-rows-[auto_1fr] lg:items-start">
+        <Cartao titulo="Contato">
+          {p.telefone || p.email ? (
+            <ul className="space-y-1">
+              {p.telefone && (
+                <li className="flex flex-wrap gap-2">
+                  <a href={`tel:${p.telefone.replace(/[^\d+]/g, "")}`} className={`${botao.secundario} tabular min-h-11 px-3.5`}>
+                    <Phone aria-hidden className="size-[18px]" /> {p.telefone}
+                  </a>
+                  {whatsapp && (
+                    <a href={whatsapp} target="_blank" rel="noreferrer" className={`${botao.secundario} min-h-11 px-3.5`}>
+                      <MessageCircle aria-hidden className="size-[18px]" /> WhatsApp
                     </a>
-                    {whatsapp && (
-                      <a href={whatsapp} target="_blank" rel="noreferrer" className={`${botao.secundario} min-h-11 px-3.5`}>
-                        <MessageCircle aria-hidden className="size-[18px]" /> WhatsApp
-                      </a>
-                    )}
-                  </li>
-                )}
-                {p.email && (
-                  <li className="pt-1">
-                    <a href={`mailto:${p.email}`} className="inline-flex min-h-11 items-center gap-2 break-all font-semibold underline decoration-2">
-                      <Mail aria-hidden className="size-[18px] shrink-0" /> {p.email}
-                    </a>
-                  </li>
-                )}
-              </ul>
-            ) : (
-              <p className="text-ink-soft">Sem telefone nem e-mail.</p>
+                  )}
+                </li>
+              )}
+              {p.email && (
+                <li className="pt-1">
+                  <a href={`mailto:${p.email}`} className="inline-flex min-h-11 items-center gap-2 break-all font-semibold underline decoration-2">
+                    <Mail aria-hidden className="size-[18px] shrink-0" /> {p.email}
+                  </a>
+                </li>
+              )}
+            </ul>
+          ) : (
+            <p className="text-ink-soft">Sem telefone nem e-mail.</p>
+          )}
+          <dl className="mt-4 space-y-3 border-t border-linha pt-4 text-[15px]">
+            {p.nascimento && (
+              <div>
+                <dt className="font-semibold">Nascimento</dt>
+                <dd className="tabular text-ink-soft">{dataNumerica(p.nascimento)}</dd>
+              </div>
             )}
-            <dl className="mt-4 space-y-3 border-t border-linha pt-4 text-[15px]">
-              {p.nascimento && (
-                <div>
-                  <dt className="font-semibold">Nascimento</dt>
-                  <dd className="tabular text-ink-soft">{dataNumerica(p.nascimento)}</dd>
-                </div>
-              )}
-              {p.contato_emergencia && (
-                <div>
-                  <dt className="font-semibold">Contato de emergência</dt>
-                  <dd className="text-ink-soft">{p.contato_emergencia}</dd>
-                </div>
-              )}
-              {p.observacoes && (
-                <div>
-                  <dt className="font-semibold">Observações</dt>
-                  <dd className="whitespace-pre-wrap text-ink-soft">{p.observacoes}</dd>
-                </div>
-              )}
-              {!p.nascimento && !p.contato_emergencia && !p.observacoes && (
-                <p className="text-ink-soft">
-                  <Link href={`/app/pacientes/${p.id}/editar`} className="font-semibold underline">
-                    Completar o cadastro
-                  </Link>
-                </p>
-              )}
-            </dl>
-          </Cartao>
-
-          <Cartao titulo="Sessões">
-            <h3 className="mb-2 text-[15px] font-bold">Próximas</h3>
-            {proximas?.length ? (
-              <ListaSessoes sessoes={proximas} fuso={eu.fuso} />
-            ) : (
-              <p className="text-[15px] text-ink-soft">Nenhuma sessão marcada.</p>
+            {p.contato_emergencia && (
+              <div>
+                <dt className="font-semibold">Contato de emergência</dt>
+                <dd className="text-ink-soft">{p.contato_emergencia}</dd>
+              </div>
             )}
-            {!!passadas?.length && (
-              <>
-                <h3 className="mb-2 mt-5 text-[15px] font-bold">Anteriores</h3>
-                <ListaSessoes sessoes={passadas} fuso={eu.fuso} />
-              </>
+            {p.observacoes && (
+              <div>
+                <dt className="font-semibold">Observações</dt>
+                <dd className="whitespace-pre-wrap text-ink-soft">{p.observacoes}</dd>
+              </div>
             )}
-          </Cartao>
-
-          <Cartao
-            titulo="Financeiro"
-            acao={pendente > 0 && <span className="tabular font-bold">{reais(pendente)} pendente</span>}
-          >
-            {pagamentos?.length ? (
-              <ListaPagamentos pagamentos={pagamentos} fuso={eu.fuso} semPaciente />
-            ) : (
-              <p className="text-[15px] text-ink-soft">
-                Nenhuma cobrança. Ao marcar uma sessão como realizada, a cobrança aparece aqui.
+            {!p.nascimento && !p.contato_emergencia && !p.observacoes && (
+              <p className="text-ink-soft">
+                <Link href={`/app/pacientes/${p.id}/editar`} className="font-semibold underline">
+                  Completar o cadastro
+                </Link>
               </p>
             )}
-          </Cartao>
-        </div>
+          </dl>
+        </Cartao>
 
-        <Cartao titulo="Prontuário" id="prontuario">
+        <Cartao titulo="Prontuário" id="prontuario" className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
           <Formulario
             acao={salvarRegistro.bind(null, p.id, null)}
             limparAoSalvar
@@ -217,6 +188,36 @@ export default async function Page({ params }: PageProps<"/app/pacientes/[id]">)
             O prontuário fica guardado mesmo se o paciente for arquivado, como pede o CFP.
           </p>
         </Cartao>
+
+        <div className="space-y-4">
+          <Cartao titulo="Sessões">
+            <h3 className="mb-2 text-[15px] font-bold">Próximas</h3>
+            {proximas?.length ? (
+              <ListaSessoes sessoes={proximas} fuso={eu.fuso} />
+            ) : (
+              <p className="text-[15px] text-ink-soft">Nenhuma sessão marcada.</p>
+            )}
+            {!!passadas?.length && (
+              <>
+                <h3 className="mb-2 mt-5 text-[15px] font-bold">Anteriores</h3>
+                <ListaSessoes sessoes={passadas} fuso={eu.fuso} />
+              </>
+            )}
+          </Cartao>
+
+          <Cartao
+            titulo="Financeiro"
+            acao={pendente > 0 && <span className="tabular font-bold">{reais(pendente)} pendente</span>}
+          >
+            {pagamentos?.length ? (
+              <ListaPagamentos pagamentos={pagamentos} fuso={eu.fuso} semPaciente />
+            ) : (
+              <p className="text-[15px] text-ink-soft">
+                Nenhuma cobrança. Ao marcar uma sessão como realizada, a cobrança aparece aqui.
+              </p>
+            )}
+          </Cartao>
+        </div>
       </div>
 
       <div className="mt-8 border-t border-linha pt-6">

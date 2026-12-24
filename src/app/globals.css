@@ -59,6 +59,14 @@
     color: var(--color-ink);
     caret-color: var(--color-livre);
     font-family: var(--font-sans);
+    /* Celular deitado: o conteúdo não fica atrás do entalhe */
+    padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+  }
+
+  /* No iPhone, data e hora têm largura própria e vazam da coluna */
+  input:is([type="date"], [type="time"]) {
+    appearance: none;
+    min-width: 0;
   }
 
   ::selection {

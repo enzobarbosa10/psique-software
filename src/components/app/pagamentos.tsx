@@ -37,9 +37,9 @@ export function ListaPagamentos({
           <div className="flex items-start gap-3">
             <div className="min-w-0 flex-1">
               {!semPaciente && g.pacientes && (
-                <p className="truncate font-semibold">
+                <p className="font-semibold">
                   {g.paciente_id ? (
-                    <Link href={`/app/pacientes/${g.paciente_id}`} className="hover:underline">
+                    <Link href={`/app/pacientes/${g.paciente_id}`} className="-my-2.5 flex min-h-11 items-center break-words hover:underline">
                       {g.pacientes.nome}
                     </Link>
                   ) : (
@@ -58,7 +58,7 @@ export function ListaPagamentos({
                 )}
               </p>
               {g.sessao_id && !semLinkSessao && (
-                <Link href={`/app/sessoes/${g.sessao_id}`} className="text-sm font-semibold text-ink-soft underline">
+                <Link href={`/app/sessoes/${g.sessao_id}`} className="-my-1.5 inline-flex min-h-11 items-center text-sm font-semibold text-ink-soft underline">
                   Ver sessão
                 </Link>
               )}

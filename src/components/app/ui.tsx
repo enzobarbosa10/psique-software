@@ -169,7 +169,8 @@ export function Cabecalho({
           </h1>
           {subtitulo && <p className="mt-1.5 text-ink-soft">{subtitulo}</p>}
         </div>
-        {acoes && <div className="flex flex-wrap gap-2">{acoes}</div>}
+        {/* No celular os botões ocupam a linha toda */}
+        {acoes && <div className="flex w-full flex-wrap gap-2 *:[a]:flex-1 *:[a]:whitespace-nowrap sm:w-auto sm:*:[a]:flex-none">{acoes}</div>}
       </div>
     </header>
   );

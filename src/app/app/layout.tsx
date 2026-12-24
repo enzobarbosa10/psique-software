@@ -20,7 +20,7 @@ export default function AppLayout({ children }: LayoutProps<"/app">) {
       </a>
       <header className="sticky top-0 z-30 border-b border-linha bg-parede/95 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-1 px-5 md:gap-6">
-          <Link href="/app" translate="no" className="mr-auto font-display text-[26px] font-extrabold tracking-[-0.03em]">
+          <Link href="/app" translate="no" className="mr-auto inline-flex min-h-11 items-center font-display text-[26px] font-extrabold tracking-[-0.03em]">
             {SITE.name}
           </Link>
           <nav aria-label="Principal" className="hidden md:block">
@@ -43,7 +43,7 @@ export default function AppLayout({ children }: LayoutProps<"/app">) {
         </div>
       </header>
 
-      <main id="conteudo" className="mx-auto w-full max-w-6xl flex-1 px-5 pb-28 pt-5 sm:pt-8 md:pb-16">
+      <main id="conteudo" className="mx-auto w-full max-w-6xl flex-1 px-5 pb-[calc(7rem+env(safe-area-inset-bottom))] pt-5 sm:pt-8 md:pb-16">
         {children}
       </main>
 

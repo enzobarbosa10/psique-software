@@ -99,7 +99,7 @@ export default async function Page({ searchParams }: PageProps<"/app/pacientes">
       <p className="mt-6 text-center">
         <Link
           href={arquivados ? "/app/pacientes" : "/app/pacientes?arquivados=1"}
-          className="inline-block py-2 text-[15px] font-semibold text-ink-soft underline decoration-2 hover:text-ink"
+          className="inline-flex min-h-11 items-center text-[15px] font-semibold text-ink-soft underline decoration-2 hover:text-ink"
         >
           {arquivados ? "Ver pacientes ativos" : "Ver arquivados"}
         </Link>

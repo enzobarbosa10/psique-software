@@ -21,6 +21,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: "#f4f8f5",
+  // Libera as medidas env(safe-area-inset-*), usadas para fugir do entalhe e da barra do iPhone
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

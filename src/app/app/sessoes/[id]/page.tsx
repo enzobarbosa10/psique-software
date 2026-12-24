@@ -73,8 +73,45 @@ export default async function Page({ params, searchParams }: PageProps<"/app/ses
         </p>
       ) : null}
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-start">
-        <div className="space-y-4">
+      {/* No celular e no tablet a situação vem primeiro; no computador fica na coluna da direita */}
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:grid-rows-[auto_1fr] lg:items-start">
+        <Cartao titulo="Situação" className="lg:col-start-2">
+          <div className="grid gap-2 sm:auto-cols-fr sm:grid-flow-col lg:grid-flow-row">
+            {s.status !== "realizada" && ativa && (
+              <Formulario acao={mudarStatus.bind(null, s.id, "realizada")}>
+                <Enviar className="w-full">Marcar como realizada</Enviar>
+              </Formulario>
+            )}
+            {s.status !== "faltou" && ativa && (
+              <Formulario acao={mudarStatus.bind(null, s.id, "faltou")}>
+                <Enviar variante="secundario" className="w-full">
+                  Paciente faltou
+                </Enviar>
+              </Formulario>
+            )}
+            {s.status !== "agendada" && (
+              <Formulario acao={mudarStatus.bind(null, s.id, "agendada")}>
+                <Enviar variante="secundario" className="w-full">
+                  {s.status === "cancelada" ? "Desfazer cancelamento" : "Voltar para agendada"}
+                </Enviar>
+              </Formulario>
+            )}
+            {ativa && (
+              <Formulario acao={mudarStatus.bind(null, s.id, "cancelada")}>
+                <Enviar variante="perigo" className="w-full" enviando="Cancelando…">
+                  Cancelar sessão
+                </Enviar>
+              </Formulario>
+            )}
+          </div>
+          {lembrete && ativa && (
+            <a href={lembrete} target="_blank" rel="noreferrer" className={`${botao.discreto} mt-3 w-full`}>
+              <MessageCircle aria-hidden className="size-[18px]" /> Mandar lembrete no WhatsApp
+            </a>
+          )}
+        </Cartao>
+
+        <div className="space-y-4 lg:col-start-1 lg:row-span-2 lg:row-start-1">
           <Cartao titulo="Registro da sessão">
             {registros?.map((r) => (
               <div key={r.id} className="mb-4 border-l-4 border-tinta-clara pl-4">
@@ -117,62 +154,24 @@ export default async function Page({ params, searchParams }: PageProps<"/app/ses
           </Cartao>
         </div>
 
-        <div className="space-y-4">
-          <Cartao titulo="Situação">
-            <div className="grid gap-2">
-              {s.status !== "realizada" && ativa && (
-                <Formulario acao={mudarStatus.bind(null, s.id, "realizada")}>
-                  <Enviar className="w-full">Marcar como realizada</Enviar>
-                </Formulario>
-              )}
-              {s.status !== "faltou" && ativa && (
-                <Formulario acao={mudarStatus.bind(null, s.id, "faltou")}>
-                  <Enviar variante="secundario" className="w-full">
-                    Paciente faltou
-                  </Enviar>
-                </Formulario>
-              )}
-              {s.status !== "agendada" && (
-                <Formulario acao={mudarStatus.bind(null, s.id, "agendada")}>
-                  <Enviar variante="secundario" className="w-full">
-                    {s.status === "cancelada" ? "Desfazer cancelamento" : "Voltar para agendada"}
-                  </Enviar>
-                </Formulario>
-              )}
-              {ativa && (
-                <Formulario acao={mudarStatus.bind(null, s.id, "cancelada")}>
-                  <Enviar variante="perigo" className="w-full" enviando="Cancelando…">
-                    Cancelar sessão
-                  </Enviar>
-                </Formulario>
-              )}
+        <Cartao titulo="Alterar sessão" className="lg:col-start-2">
+          <Formulario acao={alterarSessao.bind(null, s.id)} className="space-y-4">
+            <div className="grid grid-cols-2 gap-4 md:grid-cols-4 lg:grid-cols-2">
+              <Campo rotulo="Data" name="data" type="date" required defaultValue={ini.data} />
+              <Campo rotulo="Horário" name="hora" type="time" required defaultValue={ini.hora} step={300} />
+              <Campo rotulo="Duração (min)" name="duracao" type="number" inputMode="numeric" min={15} max={240} defaultValue={duracao} />
+              <CampoEscolha rotulo="Modalidade" name="modalidade" defaultValue={s.modalidade}>
+                {Object.entries(MODALIDADE).map(([v, r]) => (
+                  <option key={v} value={v}>
+                    {r}
+                  </option>
+                ))}
+              </CampoEscolha>
             </div>
-            {lembrete && ativa && (
-              <a href={lembrete} target="_blank" rel="noreferrer" className={`${botao.discreto} mt-3 w-full`}>
-                <MessageCircle aria-hidden className="size-[18px]" /> Mandar lembrete no WhatsApp
-              </a>
-            )}
-          </Cartao>
-
-          <Cartao titulo="Alterar sessão">
-            <Formulario acao={alterarSessao.bind(null, s.id)} className="space-y-4">
-              <div className="grid grid-cols-2 gap-4">
-                <Campo rotulo="Data" name="data" type="date" required defaultValue={ini.data} />
-                <Campo rotulo="Horário" name="hora" type="time" required defaultValue={ini.hora} step={300} />
-                <Campo rotulo="Duração (min)" name="duracao" type="number" inputMode="numeric" min={15} max={240} defaultValue={duracao} />
-                <CampoEscolha rotulo="Modalidade" name="modalidade" defaultValue={s.modalidade}>
-                  {Object.entries(MODALIDADE).map(([v, r]) => (
-                    <option key={v} value={v}>
-                      {r}
-                    </option>
-                  ))}
-                </CampoEscolha>
-              </div>
-              <Campo rotulo="Valor (R$)" name="valor" inputMode="decimal" defaultValue={valorCampo(s.valor)} />
-              <Enviar variante="secundario">Salvar alterações</Enviar>
-            </Formulario>
-          </Cartao>
-        </div>
+            <Campo rotulo="Valor (R$)" name="valor" inputMode="decimal" defaultValue={valorCampo(s.valor)} />
+            <Enviar variante="secundario">Salvar alterações</Enviar>
+          </Formulario>
+        </Cartao>
       </div>
     </>
   );

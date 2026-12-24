@@ -80,13 +80,13 @@ export default async function Page({ searchParams }: PageProps<"/app/financeiro"
         }
       />
 
-      <dl className="mb-4 grid gap-3 sm:grid-cols-3">
+      <dl className="mb-4 grid gap-3 min-[360px]:grid-cols-2 md:grid-cols-3">
         <Numero rotulo="Recebido no mês" valor={recebido} destaque />
         <Numero rotulo="Cobrado no mês" valor={previstoMes} />
         <Numero rotulo="A receber (todos os meses)" valor={aReceber} />
       </dl>
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start">
         <Cartao titulo="Quem está devendo">
           {listaDevedores.length ? (
             <ul className="divide-y divide-linha">
@@ -133,9 +133,15 @@ export default async function Page({ searchParams }: PageProps<"/app/financeiro"
 
 function Numero({ rotulo, valor, destaque }: { rotulo: string; valor: number; destaque?: boolean }) {
   return (
-    <div className={`rounded-[14px] border p-4 sm:p-5 ${destaque ? "border-ink bg-ink text-white" : "border-linha bg-white"}`}>
+    <div className={`flex flex-col justify-between rounded-[14px] border p-4 sm:p-5 ${destaque ? "border-ink bg-ink text-white min-[360px]:max-md:col-span-2" : "border-linha bg-white"}`}>
       <dt className={`text-[15px] font-semibold ${destaque ? "text-white/80" : "text-ink-soft"}`}>{rotulo}</dt>
-      <dd className="tabular mt-1 font-display text-[32px] font-extrabold leading-none tracking-[-0.03em]">{reais(valor)}</dd>
+      <dd
+        className={`tabular mt-1 whitespace-nowrap font-display font-extrabold leading-none tracking-[-0.03em] ${
+          destaque ? "text-[32px]" : "text-[22px] sm:text-[32px]"
+        }`}
+      >
+        {reais(valor)}
+      </dd>
     </div>
   );
 }

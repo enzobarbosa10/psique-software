@@ -41,7 +41,7 @@ export default async function Page() {
   return (
     <>
       <Cabecalho titulo="Ajustes" />
-      <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:items-start">
         <div className="space-y-4">
           <Cartao titulo="Horários de atendimento" id="horarios">
             <p className="mb-4 text-[15px] text-ink-soft">
@@ -57,7 +57,7 @@ export default async function Page() {
                     {doDia.length === 0 ? (
                       <span className="text-[15px] text-ink-soft">Sem atendimento</span>
                     ) : (
-                      <div className="flex flex-1 flex-wrap gap-1.5">
+                      <div className="flex flex-1 flex-wrap gap-x-1.5 gap-y-3">
                         {doDia.map((h) => (
                           <Formulario key={h.id} acao={removerHorario.bind(null, h.id)} className="inline-flex">
                             <span className="tabular inline-flex items-center gap-1 rounded-full bg-tinta-clara py-0.5 pl-3 pr-1 text-[15px] font-semibold">
@@ -259,7 +259,7 @@ function RemoverHorario({ rotulo }: { rotulo: string }) {
     <button
       type="submit"
       aria-label={rotulo}
-      className="inline-flex size-8 items-center justify-center rounded-full text-ink-soft hover:bg-white hover:text-[#8c1d15]"
+      className="relative inline-flex size-8 items-center justify-center rounded-full after:absolute after:-inset-1.5 text-ink-soft hover:bg-white hover:text-[#8c1d15]"
     >
       <Trash2 aria-hidden className="size-4" />
     </button>
