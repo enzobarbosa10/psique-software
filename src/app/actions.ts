@@ -1,6 +1,7 @@
 "use server";
 
-// Lista de espera: valida o e-mail e grava no Supabase. A chave secreta nunca sai do servidor.
+// Lista de espera: valida o e-mail e grava no Supabase pela função entrar_na_lista,
+// que só insere. Usa a chave pública: a lista não pode ser lida com ela.
 
 export type WaitlistState = { status: "idle" | "done" | "error"; email: string; message: string };
 
@@ -17,7 +18,7 @@ export async function joinWaitlist(_prev: WaitlistState, formData: FormData): Pr
   if (formData.get("site")) return { status: "done", email, message: "" };
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   const failed: WaitlistState = {
     status: "error",
     email,
@@ -25,22 +26,21 @@ export async function joinWaitlist(_prev: WaitlistState, formData: FormData): Pr
   };
 
   if (!url || !key) {
-    console.error("Lista de espera: faltam NEXT_PUBLIC_SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY.");
+    console.error("Lista de espera: faltam NEXT_PUBLIC_SUPABASE_URL e NEXT_PUBLIC_SUPABASE_ANON_KEY.");
     return failed;
   }
 
   try {
-    const res = await fetch(`${url}/rest/v1/lista_de_espera?on_conflict=email`, {
+    const res = await fetch(`${url}/rest/v1/rpc/entrar_na_lista`, {
       method: "POST",
       headers: {
         apikey: key,
         // Chaves antigas (JWT) também precisam ir no Authorization
         ...(key.startsWith("eyJ") ? { Authorization: `Bearer ${key}` } : {}),
         "Content-Type": "application/json",
-        // E-mail repetido não dá erro nem revela que já estava na lista
-        Prefer: "resolution=ignore-duplicates,return=minimal",
       },
-      body: JSON.stringify({ email }),
+      // E-mail repetido não dá erro nem revela que já estava na lista
+      body: JSON.stringify({ p_email: email }),
       signal: AbortSignal.timeout(8000),
     });
     if (!res.ok) {

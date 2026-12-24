@@ -27,7 +27,7 @@ Variáveis de ambiente: copie `.env.example` para `.env.local` e preencha.
 O projeto Supabase se chama **psique** (região São Paulo). As tabelas estão em `supabase/migrations/` e já foram aplicadas nele; num projeto novo, rode os arquivos em ordem no **SQL Editor**.
 
 - `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_ANON_KEY` (chave pública `sb_publishable_...`): o sistema inteiro usa só essas. Cada psicóloga só vê os próprios dados por causa das regras de RLS no banco.
-- `SUPABASE_SERVICE_ROLE_KEY`: só a lista de espera da landing usa. Pegue em **Project Settings → API Keys → secret**.
+- `SUPABASE_SERVICE_ROLE_KEY`: só o comando `npm run acesso` usa, no seu computador. O site não precisa dela, então não cadastre na Vercel. Pegue em **Project Settings → API Keys → secret**.
 
 ### Antes de abrir o cadastro para o público
 
@@ -57,7 +57,7 @@ Observação: o plano gratuito da Vercel (Hobby) é para uso não comercial. Qua
 - `src/components/app/`: peças visuais do sistema
 - `src/components/landing/`: peças da landing (sala de espera interativa, cadeira, lista de espera, FAQ, menu)
 - `src/app/actions.ts`: grava os e-mails da lista de espera no Supabase
-- `supabase/migrations/`: tabelas do banco, regras de acesso (RLS) e as duas funções públicas do link de agendamento
+- `supabase/migrations/`: tabelas do banco, regras de acesso (RLS) as duas funções públicas do link de agendamento e a que grava na lista de espera
 - `src/content/landing.ts`: todos os textos da landing
 - `src/config/site.ts`: nome, contatos, preço e o interruptor `launched`
 - `src/app/globals.css`: cores, fontes e curvas de animação (tokens)
