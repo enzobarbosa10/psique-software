@@ -83,12 +83,5 @@ npm run acesso -- remover ana.souza                            # apaga a conta e
 
 Depois de entrar, a pessoa pode trocar a própria senha em Ajustes.
 
-### Trocar o domínio interno das contas (uma vez só)
-
-Por dentro, cada usuário é um e-mail. As contas antigas usam `@usuarios.psique.app`, domínio de outra empresa;
-as novas usam `@usuarios.soleira.invalid`, que ninguém pode registrar. Faça nesta ordem, antes de ligar o SMTP:
-
-1. Publique esta versão do site: ela aceita os dois domínios no login.
-2. `npm run acesso -- migrar` mostra o que vai mudar, sem alterar nada.
-3. `npm run acesso -- migrar --confirmar` faz a troca. Usuário, senha e dados continuam iguais.
-4. Entre no site para conferir e só então apague `DOMINIO_ANTIGO` e seus usos no código.
+Por dentro, cada usuário é um e-mail `@usuarios.soleira.invalid`, final reservado que ninguém pode registrar.
+Esses endereços não recebem mensagens: quem esquecer a senha precisa que você troque pelo comando acima.

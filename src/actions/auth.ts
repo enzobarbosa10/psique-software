@@ -5,7 +5,7 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { falha, sucesso, type Estado } from "@/lib/estado";
-import { DOMINIO_ANTIGO, emailDoUsuario, normalizarUsuario, USUARIO_VALIDO } from "@/lib/usuario";
+import { emailDoUsuario, normalizarUsuario, USUARIO_VALIDO } from "@/lib/usuario";
 
 // Só aceita voltar para uma página do próprio sistema
 function destinoSeguro(v: FormDataEntryValue | null) {
@@ -21,11 +21,7 @@ export async function entrar(_: Estado, fd: FormData): Promise<Estado> {
   if (!USUARIO_VALIDO.test(usuario)) return falha("Usuário ou senha não conferem.");
 
   const supabase = await createClient();
-  let { error } = await supabase.auth.signInWithPassword({ email: emailDoUsuario(usuario), password: senha });
-  // Conta ainda não migrada para o domínio novo (ver src/lib/usuario.ts)
-  if (error?.code === "invalid_credentials") {
-    ({ error } = await supabase.auth.signInWithPassword({ email: emailDoUsuario(usuario, DOMINIO_ANTIGO), password: senha }));
-  }
+  const { error } = await supabase.auth.signInWithPassword({ email: emailDoUsuario(usuario), password: senha });
   if (error) {
     if (error.code === "invalid_credentials") return falha("Usuário ou senha não conferem.");
     if (error.status === 429) return falha("Muitas tentativas seguidas. Espere alguns minutos e tente de novo.");
