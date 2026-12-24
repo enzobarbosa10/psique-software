@@ -1,6 +1,7 @@
 // Agenda da semana: sessões marcadas e horários livres dos horários de atendimento.
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, Plus } from "lucide-react";
+import { AtualizarSozinha } from "@/components/app/atualizar-sozinha";
 import { Semana, type Dia, type ItemDia } from "@/components/app/semana";
 import { Cabecalho, Cartao, botao } from "@/components/app/ui";
 import { perfil, sessao } from "@/lib/auth";
@@ -138,6 +139,7 @@ export default async function Page({ searchParams }: PageProps<"/app">) {
         </Cartao>
       )}
 
+      <AtualizarSozinha />
       <Semana key={semana} dias={dias} hoje={diaHoje} />
     </>
   );
