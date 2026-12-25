@@ -129,7 +129,7 @@ function parar(msg) {
 async function principal() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const chave = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !chave) parar("Faltam NEXT_PUBLIC_SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY no .env.producao.");
+  if (!url || !chave) parar("Faltam NEXT_PUBLIC_SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY no producao.env.");
   const supabase = createClient(url, chave, { auth: { persistSession: false, autoRefreshToken: false } });
 
   async function contar(tabela, coluna) {

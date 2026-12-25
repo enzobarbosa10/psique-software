@@ -8,9 +8,9 @@
     "start": "next start",
     "lint": "eslint",
     "test": "node --import ./tests/gancho.mjs --test \"tests/*.test.mjs\"",
-    "acesso": "node --env-file=.env.producao scripts/acesso.mjs",
+    "acesso": "node --env-file=\"%USERPROFILE%/.soleira/producao.env\" scripts/acesso.mjs",
     "acesso:teste": "node --env-file=.env.local scripts/acesso.mjs",
-    "metricas": "node --env-file=.env.producao scripts/metricas.mjs"
+    "metricas": "node --env-file=\"%USERPROFILE%/.soleira/producao.env\" scripts/metricas.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

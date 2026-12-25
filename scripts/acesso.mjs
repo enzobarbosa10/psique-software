@@ -1,5 +1,5 @@
 // Cria e gerencia os acessos (usuário e senha) ao sistema. Roda no seu computador,
-// com a chave secreta do .env.producao; nada disso vai para o site.
+// com a chave secreta do producao.env; nada disso vai para o site.
 //
 //   npm run acesso -- criar <usuario> <senha> "<Nome da psicóloga>"   (já nasce no Pro, de cortesia, por 10 anos)
 //   npm run acesso -- senha <usuario> <nova-senha>
@@ -78,7 +78,7 @@ if (basename(process.argv[1] ?? "") === "acesso.mjs") await principal();
 async function principal() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const chave = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !chave) parar("Faltam NEXT_PUBLIC_SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY no .env.producao (ou no .env.local, para o banco de teste).");
+  if (!url || !chave) parar("Faltam NEXT_PUBLIC_SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY no producao.env (ou no .env.local, para o banco de teste).");
 
   const supabase = createClient(url, chave, { auth: { persistSession: false, autoRefreshToken: false } });
   const [comando, ...args] = process.argv.slice(2);
