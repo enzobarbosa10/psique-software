@@ -1,5 +1,5 @@
 // Cria e gerencia os acessos (usuário e senha) ao sistema. Roda no seu computador,
-// com a chave secreta do .env.local; nada disso vai para o site.
+// com a chave secreta do .env.producao; nada disso vai para o site.
 //
 //   npm run acesso -- criar <usuario> <senha> "<Nome da psicóloga>"   (já nasce no Pro, de cortesia, por 10 anos)
 //   npm run acesso -- senha <usuario> <nova-senha>
@@ -12,6 +12,8 @@
 //
 // Os dias do Pro somam ao que ainda falta: quem tem 5 dias e recebe 30 fica com 35.
 // Cortesia não entra na receita de "npm run metricas"; pago entra, com o valor informado.
+//
+// Para usar o banco de teste, troque "acesso" por "acesso:teste" (lê o .env.local).
 //
 // O usuário é o que a pessoa digita em /login: letras minúsculas, números, ponto, hífen ou sublinhado.
 import { basename } from "node:path";
@@ -76,7 +78,7 @@ if (basename(process.argv[1] ?? "") === "acesso.mjs") await principal();
 async function principal() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const chave = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !chave) parar("Faltam NEXT_PUBLIC_SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY no .env.local.");
+  if (!url || !chave) parar("Faltam NEXT_PUBLIC_SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY no .env.producao (ou no .env.local, para o banco de teste).");
 
   const supabase = createClient(url, chave, { auth: { persistSession: false, autoRefreshToken: false } });
   const [comando, ...args] = process.argv.slice(2);

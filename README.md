@@ -51,13 +51,14 @@ Observação: o plano gratuito da Vercel (Hobby) é para uso não comercial. Qua
 
 | Ambiente | Como publicar | Banco |
 |---|---|---|
-| Local | `npm run dev` | o do `.env.local` |
+| Local | `npm run dev` | `soleira-teste`, pelo `.env.local` |
 | Prévia | `git push` na branch `staging` (ou em outra que não seja a `main`) | `soleira-teste`, só dados inventados |
 | Produção | juntar a `staging` na `main` e dar `git push` | `soleira`, dados reais |
 
 - A prévia só abre para quem está logado na sua conta da Vercel.
 - Migração nova: rode primeiro no `soleira-teste`, teste na prévia e só depois rode no `soleira`.
 - Não use `vercel env pull` por cima do `.env.local`: ele apagaria a `SUPABASE_SERVICE_ROLE_KEY`, que não fica na Vercel.
+- As chaves do banco real ficam no `.env.producao`, que só os comandos `acesso` e `metricas` leem. Para criar contas no banco de teste, use `npm run acesso:teste`.
 
 ## Onde está cada coisa
 
@@ -98,7 +99,7 @@ Os 7 dias aparecem em dois lugares: `trialDays` em `src/config/site.ts` e a fun�
 ## Acessos ao sistema
 
 O sistema abre em `/login`, com usuário e senha. O botão “Entrar” da landing leva até ele. Não há cadastro aberto:
-quem cria os acessos é você, pelo terminal (precisa da `SUPABASE_SERVICE_ROLE_KEY` no `.env.local`).
+quem cria os acessos é você, pelo terminal (precisa da `SUPABASE_SERVICE_ROLE_KEY` no `.env.producao`).
 
 ```bash
 npm run acesso -- criar ana.souza SenhaForte123 "Ana Souza"   # cria um acesso, já no Pro (cortesia de 10 anos)
