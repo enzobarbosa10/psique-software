@@ -88,7 +88,7 @@ O sistema abre em `/login`, com usuário e senha. O botão “Entrar” da landi
 quem cria os acessos é você, pelo terminal (precisa da `SUPABASE_SERVICE_ROLE_KEY` no `.env.local`).
 
 ```bash
-npm run acesso -- criar ana.souza SenhaForte123 "Ana Souza"   # cria um acesso
+npm run acesso -- criar ana.souza SenhaForte123 "Ana Souza"   # cria um acesso, já no Pro (cortesia de 10 anos)
 npm run acesso -- senha ana.souza OutraSenha456               # troca a senha
 npm run acesso -- listar                                       # lista quem tem acesso e o último login
 npm run acesso -- remover ana.souza                            # apaga a conta e todos os dados dela

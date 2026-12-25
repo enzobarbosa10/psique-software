@@ -1,7 +1,7 @@
 // Cria e gerencia os acessos (usuário e senha) ao sistema. Roda no seu computador,
 // com a chave secreta do .env.local; nada disso vai para o site.
 //
-//   npm run acesso -- criar <usuario> <senha> "<Nome da psicóloga>"
+//   npm run acesso -- criar <usuario> <senha> "<Nome da psicóloga>"   (já nasce no Pro, de cortesia, por 10 anos)
 //   npm run acesso -- senha <usuario> <nova-senha>
 //   npm run acesso -- listar
 //   npm run acesso -- remover <usuario>      (apaga a conta e todos os dados dela; mostra o que será
@@ -23,6 +23,9 @@ const DOMINIO = "usuarios.soleira.invalid";
 const VALIDO = /^[a-z0-9](?:[a-z0-9._-]{1,28})[a-z0-9]$/;
 
 const DIA = 86_400_000;
+
+// Toda conta criada aqui já vem com o Pro. O banco exige uma data de fim, então são 10 anos.
+const DIAS_CONTA_NOVA = 3650;
 
 // O que "remover" apaga junto com a conta, na ordem em que aparece no aviso
 const APAGADOS = [
@@ -115,7 +118,7 @@ async function principal() {
     const usuario = lerUsuario(args[0]);
     const senha = lerSenha(args[1]);
     const nome = String(args[2] ?? "").trim() || usuario;
-    const { error } = await supabase.auth.admin.createUser({
+    const { data: criada, error } = await supabase.auth.admin.createUser({
       email: `${usuario}@${DOMINIO}`,
       password: senha,
       email_confirm: true,
@@ -125,7 +128,21 @@ async function principal() {
       if (error.code === "email_exists" || error.code === "user_already_exists") parar(`O usuário "${usuario}" já existe.`);
       parar(error.message);
     }
-    console.log(`\n✓ Acesso criado\n  Usuário: ${usuario}\n  Senha:   ${senha}\n  Nome:    ${nome}\n`);
+    // A senha aparece antes de ativar o Pro: se o Pro falhar, a conta existe e o acesso não se perde
+    console.log(`\n✓ Acesso criado\n  Usuário: ${usuario}\n  Senha:   ${senha}\n  Nome:    ${nome}`);
+    const agora = Date.now();
+    const ate = somarPro(null, DIAS_CONTA_NOVA, agora);
+    const { error: erroPro } = await supabase.from("assinaturas").upsert({
+      profissional_id: criada.user.id,
+      pro_ate: ate.toISOString(),
+      origem: "cortesia",
+      valor: null,
+      atualizado_em: new Date(agora).toISOString(),
+    });
+    if (erroPro) {
+      parar(`A conta foi criada, mas o Pro não foi ativado. Rode: npm run acesso -- pro ${usuario} ${DIAS_CONTA_NOVA}\n  ${erroPro.message}`);
+    }
+    console.log(`  Plano:   Pro até ${ate.toLocaleDateString("pt-BR")} (cortesia)\n`);
   } else if (comando === "senha") {
     const usuario = lerUsuario(args[0]);
     const senha = lerSenha(args[1]);
@@ -217,7 +234,7 @@ async function principal() {
   } else {
     console.log(`
 Como usar:
-  npm run acesso -- criar <usuario> <senha> "<Nome>"
+  npm run acesso -- criar <usuario> <senha> "<Nome>"      já vem com o Pro (cortesia de 10 anos)
   npm run acesso -- senha <usuario> <nova-senha>
   npm run acesso -- listar
   npm run acesso -- remover <usuario>
