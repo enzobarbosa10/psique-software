@@ -2,13 +2,15 @@
 
 // A semana na agenda. No celular: faixa de dias e a lista do dia escolhido.
 // No tablet (até 6 dias) e no computador: todos os dias lado a lado. Horário livre aparece tracejado e abre o agendamento.
+// Folga aparece em cinza e abre a tela de folgas.
 import { useState } from "react";
 import Link from "next/link";
 import { Plus } from "lucide-react";
 
 export type ItemDia =
   | { tipo: "sessao"; id: string; hora: string; fim: string; nome: string; status: string; online: boolean }
-  | { tipo: "livre"; hora: string; data: string };
+  | { tipo: "livre"; hora: string; data: string }
+  | { tipo: "bloqueio"; id: string; hora: string; fim: string; diaInteiro: boolean; motivo: string | null };
 
 export type Dia = { data: string; abrev: string; numero: string; titulo: string; itens: ItemDia[] };
 
@@ -43,8 +45,10 @@ const COLUNAS: Record<number, string> = {
 };
 
 export function Semana({ dias, hoje }: { dias: Dia[]; hoje: string }) {
-  const indiceHoje = dias.findIndex((d) => d.data === hoje);
-  const [escolhido, setEscolhido] = useState(indiceHoje >= 0 ? indiceHoje : 0);
+  // Guarda a data, não a posição: a atualização automática pode tirar ou pôr o sábado e o domingo
+  const [tocado, setTocado] = useState("");
+  const posicao = (data: string) => dias.findIndex((d) => d.data === data);
+  const escolhido = Math.max(posicao(tocado) >= 0 ? posicao(tocado) : posicao(hoje), 0);
 
   const v = dias.length <= 6 ? NO_TABLET : NO_COMPUTADOR;
   // Com 6 ou 7 colunas não sobra largura para o sinal de mais
@@ -52,17 +56,18 @@ export function Semana({ dias, hoje }: { dias: Dia[]; hoje: string }) {
 
   return (
     <div>
-      <div role="group" aria-label="Dia da semana" className={`mb-4 grid auto-cols-fr grid-flow-col gap-1.5 ${v.faixa}`}>
+      <div role="group" aria-label="Dia da semana" className={`mb-4 grid auto-cols-fr grid-flow-col ${dias.length > 6 ? "gap-1 max-[359px]:-mx-3 max-[359px]:gap-0.5" : "gap-1.5"} ${v.faixa}`}>
         {dias.map((d, i) => {
           const atual = i === escolhido;
           const sessoes = d.itens.filter((x) => x.tipo === "sessao" && x.status !== "cancelada").length;
+          const folga = d.itens.some((x) => x.tipo === "bloqueio" && x.diaInteiro);
           return (
             <button
               key={d.data}
               type="button"
               aria-pressed={atual}
-              aria-label={`${d.titulo}${sessoes ? `, ${sessoes} ${sessoes === 1 ? "sessão" : "sessões"}` : ""}`}
-              onClick={() => setEscolhido(i)}
+              aria-label={`${d.titulo}${sessoes ? `, ${sessoes} ${sessoes === 1 ? "sessão" : "sessões"}` : ""}${folga ? ", folga" : ""}`}
+              onClick={() => setTocado(d.data)}
               className={`flex min-h-16 flex-col items-center justify-center rounded-controle border-2 transition-colors duration-150 ${
                 atual ? "border-ink bg-ink text-white" : "border-linha bg-white text-ink hover:border-ink-soft"
               }`}
@@ -71,7 +76,7 @@ export function Semana({ dias, hoje }: { dias: Dia[]; hoje: string }) {
               <span className={`tabular font-display text-xl font-bold leading-tight ${d.data === hoje && !atual ? "underline decoration-2 underline-offset-4" : ""}`}>
                 {d.numero}
               </span>
-              <span aria-hidden className={`mt-0.5 h-1.5 w-1.5 rounded-full ${sessoes ? (atual ? "bg-white" : "bg-ink") : "bg-transparent"}`} />
+              <span aria-hidden className={`mt-0.5 h-1.5 rounded-full ${folga && !sessoes ? "w-4 bg-piso-fundo" : `w-1.5 ${sessoes ? (atual ? "bg-white" : "bg-ink") : "bg-transparent"}`}`} />
             </button>
           );
         })}
@@ -100,7 +105,7 @@ export function Semana({ dias, hoje }: { dias: Dia[]; hoje: string }) {
             ) : (
               <ul className="space-y-1.5">
                 {d.itens.map((it) => (
-                  <li key={it.tipo === "sessao" ? it.id : `livre-${it.hora}`}>
+                  <li key={it.tipo === "livre" ? `livre-${it.hora}` : it.id}>
                     {it.tipo === "sessao" ? (
                       <Link
                         href={`/app/sessoes/${it.id}`}
@@ -123,6 +128,16 @@ export function Semana({ dias, hoje }: { dias: Dia[]; hoje: string }) {
                             </span>
                           )}
                         </span>
+                      </Link>
+                    ) : it.tipo === "bloqueio" ? (
+                      <Link
+                        href="/app/folgas"
+                        className="flex min-h-12 flex-col justify-center rounded-controle bg-piso px-3 py-2 transition-colors hover:bg-piso-fundo"
+                      >
+                        <span className="tabular block text-[15px] font-bold">
+                          {it.diaInteiro ? "Dia inteiro" : `${it.hora} às ${it.fim}`}
+                        </span>
+                        <span className="line-clamp-2 break-words text-[15px]">{it.motivo ? `Folga: ${it.motivo}` : "Folga"}</span>
                       </Link>
                     ) : (
                       <Link

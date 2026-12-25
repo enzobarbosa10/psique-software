@@ -10,7 +10,7 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export async function joinWaitlist(_prev: WaitlistState, formData: FormData): Promise<WaitlistState> {
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
 
-  if (!email) return { status: "error", email, message: "Digite seu e-mail para entrar na lista." };
+  if (!email) return { status: "error", email, message: "Digite seu e-mail para pedir o convite." };
   if (email.length > 254 || !EMAIL.test(email))
     return { status: "error", email, message: "Confira o e-mail: ele precisa ser como nome@exemplo.com." };
 
@@ -43,6 +43,13 @@ export async function joinWaitlist(_prev: WaitlistState, formData: FormData): Pr
       body: JSON.stringify({ p_email: email }),
       signal: AbortSignal.timeout(8000),
     });
+    // Teto de pedidos por hora, somando todo mundo: não diz nada sobre este e-mail
+    if (res.status === 429)
+      return {
+        status: "error",
+        email,
+        message: "Muita gente está entrando na lista agora. Tente de novo daqui a uma hora.",
+      };
     if (!res.ok) {
       console.error(`Lista de espera: o Supabase respondeu ${res.status}.`);
       return failed;

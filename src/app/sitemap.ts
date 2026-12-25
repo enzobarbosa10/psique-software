@@ -1,7 +1,9 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/config/site";
+import { PRELIMINAR } from "@/content/legal";
 
-// Só a landing por enquanto: as outras páginas ainda são provisórias (noindex)
+// Só páginas que o buscador pode indexar: privacidade e termos entram quando deixarem de ser preliminares
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: new URL("/", SITE_URL).toString() }];
+  const paginas = PRELIMINAR ? ["/"] : ["/", "/privacidade", "/termos"];
+  return paginas.map((p) => ({ url: new URL(p, SITE_URL).toString() }));
 }

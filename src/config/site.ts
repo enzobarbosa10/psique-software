@@ -18,11 +18,10 @@ export const SITE: SiteConfig = {
   // Título principal da página e da imagem de compartilhamento
   headline: "O paciente escolhe o horário. Você só abre a porta.",
   // Frase curta usada no <title> e no compartilhamento
-  tagline: "A rotina do seu consultório, organizada e gratuita",
+  tagline: "Agenda, prontuário e financeiro para psicólogas",
   description:
-    "Pacientes, prontuário, agenda, financeiro e link de agendamento para psicólogas. Em construção, com o essencial grátis para sempre.",
-  // Mude para true só quando o cadastro funcionar: troca a lista de espera por "Entrar" e "Criar conta grátis".
-  // Ao mudar, revise também os textos de src/content/landing.ts, escritos para antes da abertura.
+    "O paciente marca sozinho pelo seu link, e a semana, o prontuário e os pagamentos ficam num lugar só. Essencial grátis para sempre, com acesso por convite.",
+  // Cadastro aberto ao público. Hoje o acesso é por convite: mudar para true derruba o build de propósito (veja abaixo).
   launched: false,
   // WhatsApp comercial, só números, com DDI 55 + DDD. Vazio = os links ficam escondidos.
   whatsapp: "",
@@ -33,6 +32,12 @@ export const SITE: SiteConfig = {
   // E-mail de contato. Vazio = o link fica escondido.
   contactEmail: "",
 };
+
+// Trava: ainda não existe a rota /cadastro. Para abrir, crie a rota, troque o pedido de convite (Signup, em
+// src/components/landing/ui.tsx) pelo cadastro, revise os textos de src/content/landing.ts e só então apague este bloco.
+if (SITE.launched) {
+  throw new Error("SITE.launched está true, mas o cadastro não existe. Leia a trava em src/config/site.ts antes de abrir.");
+}
 
 // Endereço público do site: variável própria, domínio de produção da Vercel ou máquina local
 export const SITE_URL =

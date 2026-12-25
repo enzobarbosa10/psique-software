@@ -3,7 +3,8 @@
 // Formulário que envia para uma ação do servidor sem apagar o que foi digitado quando dá erro.
 // Mostra a mensagem de erro ou de sucesso e leva o foco até ela.
 import { createContext, startTransition, use, useActionState, useEffect, useRef } from "react";
-import type { Estado } from "@/lib/estado";
+import { unstable_rethrow } from "next/navigation";
+import { ERRO_GERAL, falha, type Estado } from "@/lib/estado";
 import { botao } from "@/components/app/ui";
 
 const Pendente = createContext(false);
@@ -18,7 +19,14 @@ type Props = {
 };
 
 export function Formulario({ acao, children, className, limparAoSalvar, ...resto }: Props) {
-  const [estado, despachar, pendente] = useActionState(acao, {});
+  const [estado, despachar, pendente] = useActionState(async (anterior: Estado, dados: FormData) => {
+    try {
+      return await acao(anterior, dados);
+    } catch (e) {
+      unstable_rethrow(e); // deixa passar o redirecionamento depois de salvar
+      return falha(ERRO_GERAL); // internet caiu: o texto digitado continua na tela
+    }
+  }, {});
   const form = useRef<HTMLFormElement>(null);
   const aviso = useRef<HTMLParagraphElement>(null);
 

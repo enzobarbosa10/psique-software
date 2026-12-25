@@ -2,11 +2,16 @@
 
 // O paciente escolhe o dia, o horário, deixa nome e telefone, e a sessão cai na agenda.
 import { startTransition, useActionState, useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { CalendarCheck } from "lucide-react";
 import type { Estado } from "@/lib/estado";
+import { Copiar } from "@/components/app/copiar";
 import { botao, Campo } from "@/components/app/ui";
+import type { DiaLivre } from "@/components/agendar/dias";
+import { SeletorHorario, type Escolha } from "@/components/agendar/seletor-horario";
 
-export type DiaLivre = { data: string; abrev: string; numero: string; mes: string; titulo: string; horarios: { iso: string; hora: string }[] };
+// link: endereço da sessão marcada, para o paciente remarcar ou cancelar
+export type EstadoAgendar = Estado & { link?: string };
 
 export function Agendador({
   dias,
@@ -17,17 +22,13 @@ export function Agendador({
   dias: DiaLivre[];
   modalidades: string;
   profissional: string;
-  acao: (e: Estado, fd: FormData) => Promise<Estado>;
+  acao: (e: EstadoAgendar, fd: FormData) => Promise<EstadoAgendar>;
 }) {
-  const [diaIdx, setDiaIdx] = useState(0);
-  const [horario, setHorario] = useState<string | null>(null);
+  const [escolhido, setEscolhido] = useState<Escolha | null>(null);
   const [estado, despachar, pendente] = useActionState(acao, {});
   const formRef = useRef<HTMLDivElement>(null);
   const avisoRef = useRef<HTMLParagraphElement>(null);
   const prontoRef = useRef<HTMLDivElement>(null);
-
-  const dia = dias[diaIdx];
-  const escolhido = dia?.horarios.find((h) => h.iso === horario);
 
   useEffect(() => {
     if (estado.erro) avisoRef.current?.focus();
@@ -41,8 +42,22 @@ export function Agendador({
         <p className="mt-3 font-display text-[28px] font-extrabold leading-tight tracking-[-0.02em]">Sessão marcada</p>
         <p className="mt-1 text-lg first-letter:uppercase">{estado.ok}.</p>
         <p className="mt-3 text-ink-soft">
-          {profissional} já vê a sessão na agenda. Se precisar remarcar ou cancelar, fale direto com o consultório.
+          {profissional} já vê a sessão na agenda.{" "}
+          {estado.link
+            ? "Guarde o link abaixo: por ele você remarca, cancela ou salva no calendário. Quem tiver o link também consegue, então não o compartilhe."
+            : "Se precisar remarcar ou cancelar, fale direto com o consultório."}
         </p>
+        {estado.link && (
+          <>
+            <p className="mt-4 select-all break-all rounded-controle bg-white px-3 py-2 text-[15px]">{estado.link}</p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <Copiar texto={estado.link} />
+              <Link href={new URL(estado.link).pathname} prefetch={false} className={botao.discreto}>
+                Abrir minha sessão
+              </Link>
+            </div>
+          </>
+        )}
       </div>
     );
 
@@ -55,53 +70,19 @@ export function Agendador({
 
   return (
     <div>
-      <h2 className="mb-3 font-display text-xl font-bold">Escolha o dia</h2>
-      <div role="group" aria-label="Dias com horário livre" className="-mx-5 flex snap-x scroll-px-5 gap-2 overflow-x-auto px-5 pb-2">
-        {dias.map((d, i) => (
-          <button
-            key={d.data}
-            type="button"
-            aria-pressed={i === diaIdx}
-            aria-label={`${d.titulo}, ${d.horarios.length} ${d.horarios.length === 1 ? "horário" : "horários"}`}
-            onClick={() => {
-              setDiaIdx(i);
-              setHorario(null);
-            }}
-            className={`flex min-h-[76px] w-[68px] shrink-0 snap-start flex-col items-center justify-center rounded-controle border-2 transition-colors duration-150 ${
-              i === diaIdx ? "border-ink bg-ink text-white" : "border-linha bg-white hover:border-ink-soft"
-            }`}
-          >
-            <span className="text-[13px] font-semibold capitalize">{d.abrev}</span>
-            <span className="tabular font-display text-2xl font-bold leading-tight">{d.numero}</span>
-            <span className="text-xs">{d.mes}</span>
-          </button>
-        ))}
-      </div>
-
-      <h2 className="mb-3 mt-6 font-display text-xl font-bold first-letter:uppercase">{dia.titulo}</h2>
-      <div role="group" aria-label="Horários livres" className="grid grid-cols-3 gap-2 sm:grid-cols-4">
-        {dia.horarios.map((h) => (
-          <button
-            key={h.iso}
-            type="button"
-            aria-pressed={h.iso === horario}
-            onClick={() => {
-              setHorario(h.iso);
-              requestAnimationFrame(() => formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
-            }}
-            className={`tabular min-h-12 rounded-controle border-2 text-lg font-bold transition-colors duration-150 ${
-              h.iso === horario ? "border-ink bg-ink text-white" : "border-dashed border-livre/70 bg-white hover:border-livre"
-            }`}
-          >
-            {h.hora}
-          </button>
-        ))}
-      </div>
+      <SeletorHorario
+        dias={dias}
+        escolhido={escolhido}
+        aoEscolher={(e) => {
+          setEscolhido(e);
+          if (e) requestAnimationFrame(() => formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+        }}
+      />
 
       {escolhido && (
         <div ref={formRef} className="mt-8 scroll-mt-4 rounded-[14px] border border-linha bg-white p-4 sm:p-5">
           <p className="font-display text-xl font-bold">
-            <span className="first-letter:uppercase">{dia.titulo}</span>, às <span className="tabular">{escolhido.hora}</span>
+            <span className="first-letter:uppercase">{escolhido.dia}</span>, às <span className="tabular">{escolhido.hora}</span>
           </p>
           <form
             noValidate
@@ -161,6 +142,14 @@ export function Agendador({
             >
               {estado.erro ?? ""}
             </p>
+            <a
+              href="/privacidade"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex min-h-11 items-center text-[15px] font-semibold underline"
+            >
+              Política de privacidade (abre em outra aba)
+            </a>
             <button type="submit" disabled={pendente} className={`${botao.primario} w-full`}>
               {pendente ? "Marcando…" : "Marcar sessão"}
             </button>

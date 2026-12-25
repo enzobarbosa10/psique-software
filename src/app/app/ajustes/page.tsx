@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usuarioDoEmail } from "@/lib/usuario";
 import { ExternalLink, Trash2 } from "lucide-react";
-import { adicionarHorario, removerHorario, salvarLink, salvarPerfil, salvarSessaoPadrao } from "@/actions/ajustes";
+import { adicionarHorario, removerHorario, salvarLink, salvarPerfil, salvarPix, salvarSessaoPadrao } from "@/actions/ajustes";
 import { sair } from "@/actions/auth";
 import { Copiar } from "@/components/app/copiar";
 import { Enviar, Formulario } from "@/components/app/formulario";
@@ -11,6 +11,7 @@ import { SITE_URL } from "@/config/site";
 import { perfil, sessao } from "@/lib/auth";
 import { FUSOS } from "@/lib/datas";
 import { valorCampo } from "@/lib/formato";
+import { plano } from "@/lib/pro";
 
 export const metadata = { title: "Ajustes" };
 
@@ -35,7 +36,9 @@ const EM_BREVE = [
 export default async function Page() {
   const { supabase, email } = await sessao();
   const eu = await perfil();
-  const { data: horarios } = await supabase.from("disponibilidade").select("id, dia_semana, inicio, fim").order("inicio");
+  const { ativo: proAtivo, emTeste, erro: erroPlano } = await plano();
+  const { data: horarios, error } = await supabase.from("disponibilidade").select("id, dia_semana, inicio, fim").order("inicio");
+  if (error) throw new Error("Não foi possível carregar os ajustes.");
   const link = `${SITE_URL}/agendar/${eu.slug}`;
 
   return (
@@ -50,7 +53,7 @@ export default async function Page() {
             </p>
             <ul className="mb-5 divide-y divide-linha rounded-controle border border-linha">
               {DIAS.map((d) => {
-                const doDia = (horarios ?? []).filter((h) => h.dia_semana === d.n);
+                const doDia = horarios.filter((h) => h.dia_semana === d.n);
                 return (
                   <li key={d.n} className="flex min-h-12 flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2">
                     <span className="w-20 font-semibold">{d.nome}</span>
@@ -95,6 +98,10 @@ export default async function Page() {
                 Adicionar
               </Enviar>
             </Formulario>
+            <p className="mb-2 mt-5 text-[15px] text-ink-soft">Vai viajar ou parar um dia? Feche esse período sem mexer na semana.</p>
+            <Link href="/app/folgas" className={botao.secundario}>
+              Folgas e bloqueios
+            </Link>
           </Cartao>
 
           <Cartao titulo="Link de agendamento" id="link">
@@ -162,7 +169,18 @@ export default async function Page() {
         </div>
 
         <div className="space-y-4">
-          <Cartao titulo="Seu perfil">
+          <Cartao titulo="Plano" acao={<span className="font-bold">{erroPlano ? "Não foi possível conferir" : proAtivo ? (emTeste ? "Pro, em teste" : "Pro") : "Grátis"}</span>}>
+            <div className="flex flex-wrap gap-2">
+              <Link href="/app/plano" className={botao.secundario}>
+                Ver plano
+              </Link>
+              <Link href="/app/modelos" className={botao.secundario}>
+                Modelos de documentos e formulários
+              </Link>
+            </div>
+          </Cartao>
+
+          <Cartao titulo="Seu perfil" id="perfil">
             <Formulario acao={salvarPerfil} className="space-y-4">
               <Campo rotulo="Nome" name="nome" required maxLength={120} defaultValue={eu.nome} autoComplete="name" />
               <Campo rotulo="CRP" name="crp" maxLength={30} defaultValue={eu.crp ?? ""} placeholder="06/123456" autoComplete="off" />
@@ -178,7 +196,7 @@ export default async function Page() {
             </Formulario>
           </Cartao>
 
-          <Cartao titulo="Sessão padrão">
+          <Cartao titulo="Sessão padrão" id="sessao">
             <Formulario acao={salvarSessaoPadrao} className="space-y-4">
               <div className="grid grid-cols-2 gap-4">
                 <Campo rotulo="Duração (min)" name="duracao_min" type="number" inputMode="numeric" min={15} max={240} defaultValue={eu.duracao_min} />
@@ -212,6 +230,21 @@ export default async function Page() {
             </Formulario>
           </Cartao>
 
+          <Cartao titulo="Pix para receber" id="pix">
+            <Formulario acao={salvarPix} className="space-y-4">
+              <Campo
+                rotulo="Chave Pix"
+                name="chave_pix"
+                defaultValue={eu.chave_pix ?? ""}
+                autoComplete="off"
+                autoCapitalize="none"
+                spellCheck={false}
+                dica="Entra no texto do botão Cobrar, no Financeiro. O paciente paga direto a você, e o pagamento é registrado por você. Deixe em branco para remover."
+              />
+              <Enviar>Salvar chave Pix</Enviar>
+            </Formulario>
+          </Cartao>
+
           <Cartao titulo="Em breve">
             <ul className="divide-y divide-linha">
               {EM_BREVE.map((r) => (
@@ -233,6 +266,9 @@ export default async function Page() {
             <div className="mt-4 flex flex-wrap gap-2">
               <Link href="/app/nova-senha" className={botao.secundario}>
                 Trocar senha
+              </Link>
+              <Link href="/app/dados" className={botao.secundario}>
+                Seus dados
               </Link>
               <form action={sair}>
                 <button type="submit" className={botao.secundario}>

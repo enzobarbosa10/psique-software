@@ -5,13 +5,14 @@ export function reais(valor: number | null | undefined) {
   return new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(valor);
 }
 
-// "150", "150,00", "1.200,50", "R$ 90" -> número (null se vazio, NaN se inválido)
+// "150", "150,00", "1.200", "1.200,50", "R$ 90" -> número (null se vazio, NaN se inválido)
 export function lerValor(texto: FormDataEntryValue | null): number | null {
   const s = String(texto ?? "")
     .replace(/R\$|\s/g, "")
     .trim();
   if (!s) return null;
-  const normal = s.includes(",") ? s.replace(/\./g, "").replace(",", ".") : s;
+  // Ponto a cada três números separa milhar; sozinho antes de um ou dois, separa centavos
+  const normal = /^[1-9]\d{0,2}(\.\d{3})+(,|$)/.test(s) ? s.replace(/\./g, "").replace(",", ".") : s.replace(",", ".");
   if (!/^\d+(\.\d{1,2})?$/.test(normal)) return Number.NaN;
   return Number(normal);
 }
@@ -26,11 +27,21 @@ export function soDigitos(s: string | null | undefined) {
   return (s ?? "").replace(/\D/g, "");
 }
 
-// Link de WhatsApp para um telefone brasileiro (acrescenta o 55 se faltar)
+// Telefone brasileiro só com números ganha forma de telefone, para a planilha não tratar como conta:
+// "+5511988887777" -> "+55 (11) 98888-7777". O que não for reconhecido volta como foi digitado.
+export function telefoneLegivel(telefone: string | null | undefined) {
+  const s = (telefone ?? "").trim();
+  const [, pais, ddd, meio, fim] = /^(55)?(\d{2})(\d{4,5})(\d{4})$/.exec(soDigitos(s)) ?? [];
+  if (!ddd || /[^\d\s()+.-]/.test(s) || (s.startsWith("+") && !pais)) return s;
+  return `${pais ? "+55 " : ""}(${ddd}) ${meio}-${fim}`;
+}
+
+// Link de WhatsApp para um telefone brasileiro (acrescenta o 55 se faltar; com "+", o código do país já veio)
 export function linkWhatsApp(telefone: string | null | undefined, texto?: string) {
-  const d = soDigitos(telefone);
+  // Sem o zero da operadora ("011 98888-7777")
+  const d = soDigitos(telefone).replace(/^0+/, "");
   if (d.length < 10) return null;
-  const numero = d.length <= 11 ? `55${d}` : d;
+  const numero = d.length <= 11 && !telefone?.trim().startsWith("+") ? `55${d}` : d;
   return `https://wa.me/${numero}${texto ? `?text=${encodeURIComponent(texto)}` : ""}`;
 }
 

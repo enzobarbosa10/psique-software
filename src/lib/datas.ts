@@ -68,7 +68,10 @@ export function inicioDaSemana(data: string) {
 }
 
 export function dataValida(s: unknown): s is string {
-  return typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(Date.parse(`${s}T00:00:00Z`));
+  if (typeof s !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+  // O JavaScript lê 2026-02-30 como 2 de março: só vale se a data voltar igual
+  const d = new Date(`${s}T00:00:00Z`);
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === s;
 }
 
 export function horaValida(s: unknown): s is string {
@@ -108,6 +111,11 @@ export function dataNumerica(data: string) {
 // "qua" e "24", para a faixa de dias da agenda
 export function diaSemanaAbrev(data: string) {
   return fmtData(data, { weekday: "short" }).replace(".", "");
+}
+
+// "24 de dezembro de 2026", para documentos
+export function dataExtensa(data: string) {
+  return fmtData(data, { day: "numeric", month: "long", year: "numeric" });
 }
 
 export function mesAno(data: string) {

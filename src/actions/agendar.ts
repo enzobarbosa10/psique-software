@@ -3,9 +3,11 @@
 // Agendamento pelo link público. Quem chama não tem conta: tudo passa pela função
 // agendar_publico do banco, que confere horário, conflito e limites de novo.
 import { revalidatePath } from "next/cache";
+import type { EstadoAgendar } from "@/components/agendar/agendador";
+import { SITE_URL } from "@/config/site";
 import { createPublicClient } from "@/lib/supabase/server";
 import { diaLongo, noFuso } from "@/lib/datas";
-import { falha, sucesso, type Estado } from "@/lib/estado";
+import { falha, sucesso } from "@/lib/estado";
 import { soDigitos, texto } from "@/lib/formato";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -15,10 +17,11 @@ const ERROS: Record<string, string> = {
   dados: "Confira seu nome e o telefone com DDD.",
   horario: "Esse horário não está mais disponível. Escolha outro.",
   ocupado: "Alguém acabou de marcar esse horário. Escolha outro.",
-  limite: "Você já tem sessões marcadas por este link. Para marcar mais, fale direto com o consultório.",
+  // Não diz qual limite foi atingido: a tela não pode revelar que aquele telefone tem sessões aqui
+  limite: "Não foi possível marcar por este link agora. Tente mais tarde ou fale direto com o consultório.",
 };
 
-export async function agendar(slug: string, fuso: string, _: Estado, fd: FormData): Promise<Estado> {
+export async function agendar(slug: string, fuso: string, _: EstadoAgendar, fd: FormData): Promise<EstadoAgendar> {
   const inicio = String(fd.get("inicio") ?? "");
   const nome = texto(fd, "nome", 120);
   const telefone = texto(fd, "telefone", 30);
@@ -49,9 +52,9 @@ export async function agendar(slug: string, fuso: string, _: Estado, fd: FormDat
     console.error("agendar.publico", error.code);
     return falha("Não conseguimos marcar agora. Tente de novo em alguns minutos.");
   }
-  const resposta = data as { ok?: boolean; erro?: string } | null;
+  const resposta = data as { ok?: boolean; erro?: string; token?: string } | null;
   if (!resposta?.ok) return falha(ERROS[resposta?.erro ?? ""] ?? ERROS.horario);
 
   revalidatePath(`/agendar/${slug}`);
-  return confirmado;
+  return resposta.token ? { ...confirmado, link: `${SITE_URL}/sessao/${resposta.token}` } : confirmado;
 }

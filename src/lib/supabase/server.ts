@@ -5,6 +5,7 @@ import { createServerClient } from "@supabase/ssr";
 import { createClient as createPlainClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
 import type { Database } from "@/lib/database.types";
+import { OPCOES_COOKIE } from "@/lib/supabase/sessao";
 
 export function supabaseConfig() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -17,6 +18,7 @@ export async function createClient() {
   const { url, key } = supabaseConfig();
   const cookieStore = await cookies();
   return createServerClient<Database>(url, key, {
+    cookieOptions: OPCOES_COOKIE,
     cookies: {
       getAll() {
         return cookieStore.getAll();

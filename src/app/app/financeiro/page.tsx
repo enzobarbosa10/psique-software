@@ -1,6 +1,7 @@
 // Financeiro do mês: recebido, a receber, quem está devendo e as cobranças do mês.
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, Plus } from "lucide-react";
+import { Cobrar } from "@/components/app/cobrar";
 import { ListaPagamentos } from "@/components/app/pagamentos";
 import { Cabecalho, Cartao, EmBreve, Vazio, botao } from "@/components/app/ui";
 import { perfil, sessao } from "@/lib/auth";
@@ -29,12 +30,17 @@ export default async function Page({ searchParams }: PageProps<"/app/financeiro"
   const proximo = `${outroMes(mes, 1)}-01`;
 
   const campos = "id, valor, status, vencimento, pago_em, forma, descricao, sessao_id, paciente_id, pacientes(nome)";
-  const [{ data: doMes, error }, { data: recebidos }, { data: pendentes }] = await Promise.all([
+  const [{ data: doMes, error: e1 }, { data: recebidos, error: e2 }, { data: pendentes, error: e3 }] = await Promise.all([
     supabase.from("pagamentos").select(campos).gte("vencimento", primeiro).lt("vencimento", proximo).order("vencimento"),
     supabase.from("pagamentos").select("valor").eq("status", "pago").gte("pago_em", primeiro).lt("pago_em", proximo),
-    supabase.from("pagamentos").select("valor, vencimento, paciente_id, pacientes(nome)").eq("status", "pendente"),
+    supabase.from("pagamentos").select("valor, vencimento, paciente_id, pacientes(nome, telefone)").eq("status", "pendente"),
   ]);
-  if (error) throw new Error("Não foi possível carregar o financeiro.");
+  // Uma falha não pode virar "Ninguém devendo" nem "R$ 0,00"
+  const erro = e1 ?? e2 ?? e3;
+  if (erro) {
+    console.error("financeiro.ler", erro.code);
+    throw new Error("Não foi possível carregar o financeiro.");
+  }
 
   const soma = (l: { valor: number }[] | null) => (l ?? []).reduce((s, x) => s + Number(x.valor), 0);
   const recebido = soma(recebidos);
@@ -42,9 +48,21 @@ export default async function Page({ searchParams }: PageProps<"/app/financeiro"
   const previstoMes = soma(doMes);
 
   // Quem deve: soma das cobranças pendentes por paciente, da mais antiga para a mais nova
-  const devedores = new Map<string, { nome: string; total: number; qtd: number; desde: string }>();
+  const devedores = new Map<string, { nome: string; telefone: string | null; total: number; qtd: number; desde: string }>();
+  let aVencer = 0;
   for (const p of pendentes ?? []) {
-    const d = devedores.get(p.paciente_id) ?? { nome: p.pacientes?.nome ?? "Paciente", total: 0, qtd: 0, desde: p.vencimento };
+    // O que ainda não venceu está em "A receber", mas não é dívida
+    if (p.vencimento > diaHoje) {
+      aVencer += Number(p.valor);
+      continue;
+    }
+    const d = devedores.get(p.paciente_id) ?? {
+      nome: p.pacientes?.nome ?? "Paciente",
+      telefone: p.pacientes?.telefone ?? null,
+      total: 0,
+      qtd: 0,
+      desde: p.vencimento,
+    };
     d.total += Number(p.valor);
     d.qtd++;
     if (p.vencimento < d.desde) d.desde = p.vencimento;
@@ -101,11 +119,16 @@ export default async function Page({ searchParams }: PageProps<"/app/financeiro"
                     </span>
                     <span className="tabular font-bold">{reais(d.total)}</span>
                   </Link>
+                  {/* A chave refaz o texto quando o total ou a chave Pix mudam */}
+                  <Cobrar key={`${d.total}|${eu.chave_pix}`} nome={d.nome} telefone={d.telefone} total={d.total} chavePix={eu.chave_pix} />
                 </li>
               ))}
             </ul>
           ) : (
             <p className="text-ink-soft">Ninguém devendo. Tudo em dia.</p>
+          )}
+          {aVencer > 0 && (
+            <p className="tabular mt-3 text-[15px] text-ink-soft">Ainda por vencer: {reais(aVencer)}.</p>
           )}
         </Cartao>
 

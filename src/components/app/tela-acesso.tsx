@@ -24,7 +24,12 @@ export function TelaAcesso({
         <h1 className="font-display text-[40px] font-extrabold leading-[1.02] tracking-[-0.03em]">{titulo}</h1>
         {subtitulo && <p className="mt-2 text-lg text-ink-soft">{subtitulo}</p>}
         <div className="mt-7">{children}</div>
-        {rodape && <div className="mt-8 border-t border-linha pt-6 text-[15px]">{rodape}</div>}
+        <div className="mt-8 border-t border-linha pt-6 text-[15px]">
+          {rodape}
+          <Link href="/privacidade" className="mt-2 inline-flex min-h-11 items-center font-semibold underline underline-offset-4">
+            Política de privacidade
+          </Link>
+        </div>
       </main>
     </div>
   );

@@ -5,6 +5,7 @@ import { entrar } from "@/actions/auth";
 import { Enviar, Formulario } from "@/components/app/formulario";
 import { TelaAcesso } from "@/components/app/tela-acesso";
 import { Campo } from "@/components/app/ui";
+import { destinoSeguro } from "@/lib/seguranca";
 
 export const metadata = { title: "Entrar", robots: { index: false, follow: false } };
 
@@ -40,5 +41,5 @@ export default function Page({ searchParams }: PageProps<"/login">) {
 
 async function Voltar({ searchParams }: { searchParams: PageProps<"/login">["searchParams"] }) {
   const { voltar } = await searchParams;
-  return typeof voltar === "string" ? <input type="hidden" name="voltar" value={voltar} /> : null;
+  return typeof voltar === "string" ? <input type="hidden" name="voltar" value={destinoSeguro(voltar)} /> : null;
 }

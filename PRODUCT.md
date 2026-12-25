@@ -23,7 +23,9 @@ Celular entre sessões, notebook no fim do dia. Contexto regulado: sigilo profis
 
 ## Capabilities and Constraints
 - MVP real: auth, pacientes, agenda (criar/remarcar/cancelar, visão semanal), link público de agendamento, prontuário cronológico, financeiro (pagamentos, total do mês, devedores).
-- "Em breve", sem fingir que funcionam: cobrança Pix/cartão (Asaas), WhatsApp API oficial, sala virtual (Jitsi), e-mails (Resend). Recursos PRO da landing também ainda não existem no código.
+- "Em breve", sem fingir que funcionam: cobrança Pix/cartão (Asaas), WhatsApp API oficial, sala virtual (Jitsi), e-mails (Resend). Do Pro, já existem documentos (recibo e declaração) e formulários por link; WhatsApp, transcrição e IA clínica ainda não existem no código.
+- Pro no banco: tabela `assinaturas` (a dona só lê). Criar e editar pede Pro ativo, garantido por RLS; ler continua liberado para sempre. Ainda não há pagamento.
+- Comparecimento se comprova com declaração, sem sintomas nem diagnóstico (Resolução CFP 06/2019). O recibo não substitui o Receita Saúde. Formulários não aplicam testes psicológicos.
 - Nenhum conteúdo clínico em logs. Nenhuma chave secreta no navegador.
 
 ## Brand Commitments

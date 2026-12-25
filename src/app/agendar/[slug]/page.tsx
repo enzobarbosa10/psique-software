@@ -5,25 +5,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { agendar } from "@/actions/agendar";
-import { Agendador, type DiaLivre } from "@/components/agendar/agendador";
+import { Agendador } from "@/components/agendar/agendador";
+import { diasLivres, nomeFuso, type Agenda } from "@/components/agendar/dias";
 import { SITE } from "@/config/site";
-import { agoraMs, diaCurto, diaLongo, diaSemanaAbrev, hoje, noFuso, somarDias } from "@/lib/datas";
-import { conflita, horariosDoDia, type Intervalo, type Janela } from "@/lib/horarios";
 import { createPublicClient } from "@/lib/supabase/server";
-
-type Agenda = {
-  nome: string;
-  crp: string | null;
-  apresentacao: string | null;
-  fuso: string;
-  duracao_min: number;
-  intervalo_min: number;
-  antecedencia_horas: number;
-  janela_dias: number;
-  modalidades: string;
-  disponibilidade: Janela[];
-  ocupados: Intervalo[];
-};
 
 const carregar = cache(async (slug: string) => {
   if (!/^[a-z0-9-]{3,60}$/.test(slug)) return null;
@@ -53,26 +38,6 @@ export default async function Page({ params }: PageProps<"/agendar/[slug]">) {
   const agenda = await carregar(slug);
   if (!agenda) notFound();
 
-  const { fuso } = agenda;
-  const limite = agoraMs() + agenda.antecedencia_horas * 3_600_000;
-  const primeiro = hoje(fuso);
-  const dias: DiaLivre[] = [];
-  for (let i = 0; i <= agenda.janela_dias; i++) {
-    const data = somarDias(primeiro, i);
-    const horarios = horariosDoDia(data, agenda.disponibilidade, agenda.duracao_min, agenda.intervalo_min, fuso)
-      .filter((h) => h.getTime() >= limite && !conflita(h, agenda.duracao_min, agenda.ocupados))
-      .map((h) => ({ iso: h.toISOString(), hora: noFuso(h, fuso).hora }));
-    if (!horarios.length) continue;
-    dias.push({
-      data,
-      abrev: diaSemanaAbrev(data),
-      numero: String(Number(data.slice(8))),
-      mes: diaCurto(data).split(" ").pop()?.replace(".", "") ?? "",
-      titulo: diaLongo(data),
-      horarios,
-    });
-  }
-
   const nome = agenda.nome || "Consultório";
 
   return (
@@ -90,10 +55,10 @@ export default async function Page({ params }: PageProps<"/agendar/[slug]">) {
 
         <div className="mt-8 sm:mt-10">
           <Agendador
-            dias={dias}
+            dias={diasLivres(agenda)}
             modalidades={agenda.modalidades}
             profissional={nome}
-            acao={agendar.bind(null, slug, fuso)}
+            acao={agendar.bind(null, slug, agenda.fuso)}
           />
         </div>
       </main>
@@ -102,7 +67,7 @@ export default async function Page({ params }: PageProps<"/agendar/[slug]">) {
         <Link href="/" className="font-semibold underline" translate="no">
           {SITE.name}
         </Link>
-        . Horários mostrados no fuso de {fuso === "America/Sao_Paulo" ? "Brasília" : fuso.split("/")[1]?.replace("_", " ")}.
+        . Horários mostrados no fuso de {nomeFuso(agenda.fuso)}.
       </footer>
     </div>
   );

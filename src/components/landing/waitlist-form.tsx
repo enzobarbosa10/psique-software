@@ -1,6 +1,6 @@
 "use client";
 
-// Campo de e-mail da lista de espera, com erro, envio e confirmação.
+// Pedido de convite: campo de e-mail da lista, com erro, envio e confirmação.
 import { useActionState, useEffect, useId, useRef } from "react";
 import { joinWaitlist, type WaitlistState } from "@/app/actions";
 
@@ -22,8 +22,8 @@ export function WaitlistForm() {
   if (state.status === "done")
     return (
       <div ref={doneRef} tabIndex={-1} role="status" className="rounded-controle bg-gratis px-5 py-4 text-ink">
-        <p className="font-display text-xl font-bold">Seu lugar está guardado.</p>
-        <p className="mt-1 break-words">Vamos avisar em {state.email} quando a Soleira abrir.</p>
+        <p className="font-display text-xl font-bold">Pedido recebido.</p>
+        <p className="mt-1 break-words">Vamos escrever para {state.email} quando chegar a sua vez.</p>
       </div>
     );
 
@@ -57,7 +57,7 @@ export function WaitlistForm() {
           disabled={pending}
           className="min-h-14 shrink-0 rounded-controle bg-ink px-6 text-lg font-bold text-white transition-colors duration-150 hover:bg-tinta disabled:opacity-70"
         >
-          {pending ? "Guardando seu lugar…" : "Entrar na lista de espera"}
+          {pending ? "Enviando seu pedido…" : "Pedir convite"}
         </button>
       </div>
       <p
@@ -65,7 +65,7 @@ export function WaitlistForm() {
         aria-live="polite"
         className={`mt-2.5 text-[15px] ${failed ? "font-semibold text-[#9c1c15]" : "text-ink-soft"}`}
       >
-        {failed ? state.message : "Em construção. Seu e-mail serve só para avisar da abertura."}
+        {failed ? state.message : "O acesso é por convite. Seu e-mail entra na lista e serve só para avisar da sua vez."}
       </p>
     </form>
   );

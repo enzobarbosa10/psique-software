@@ -13,7 +13,10 @@ export const ITENS = [
 ];
 
 function ativo(pathname: string, href: string) {
-  if (href === "/app") return pathname === "/app" || pathname.startsWith("/app/sessoes");
+  if (href === "/app") return pathname === "/app" || /^\/app\/(sessoes|folgas)/.test(pathname);
+  // Plano e modelos são abertos a partir de Ajustes; documentos e respostas, da ficha do paciente
+  if (href === "/app/ajustes" && /^\/app\/(plano|modelos|dados)/.test(pathname)) return true;
+  if (href === "/app/pacientes" && /^\/app\/(documentos|formularios)/.test(pathname)) return true;
   return pathname.startsWith(href);
 }
 

@@ -1,14 +1,17 @@
 // Landing page (página de vendas) da Soleira: a semana como sala de espera.
+import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE, brl, whatsappLink } from "@/config/site";
-import { features, trust, faq, testimonials, type Feature } from "@/content/landing";
+import { features, patient, trust, faq, testimonials, type Feature } from "@/content/landing";
 import { Chair } from "@/components/landing/chair";
 import { Faq } from "@/components/landing/faq";
 import { Journey } from "@/components/landing/journey";
 import { MobileMenu } from "@/components/landing/mobile-menu";
 import { WaitingRoom } from "@/components/landing/waiting-room";
 import { WhatsAppFab } from "@/components/landing/whatsapp-fab";
-import { SectionTitle, Signup, buttonClass } from "@/components/landing/ui";
+import { SectionTitle, Signup, StatusTag, buttonClass } from "@/components/landing/ui";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const nav = [
   { href: "#como-funciona", label: "Como funciona" },
@@ -21,7 +24,11 @@ const shell = "mx-auto max-w-[1440px] px-5 sm:px-14";
 
 export default function Home() {
   const whatsapp = whatsappLink();
-  const mobileNav = whatsapp ? [...nav, { href: whatsapp, label: "Falar no WhatsApp", external: true }] : nav;
+  const mobileNav = [
+    ...nav,
+    { href: "#lista", label: "Pedir convite" },
+    ...(whatsapp ? [{ href: whatsapp, label: "Falar no WhatsApp", external: true }] : []),
+  ];
   const freeFeatures = features.filter((f) => f.plan === "free");
   const proFeatures = features.filter((f) => f.plan === "pro");
 
@@ -73,8 +80,8 @@ export default function Home() {
             </h1>
             <div className="mt-6 grid gap-6 lg:mt-7 lg:grid-cols-[5fr_8fr] lg:gap-11">
               <p className="max-w-[46ch] text-pretty text-lg leading-normal lg:text-xl">
-                Agenda, prontuário e financeiro para psicólogas.{" "}
-                {SITE.launched ? "O essencial é grátis para sempre." : "O essencial vai ser grátis para sempre."}
+                Agenda, prontuário e financeiro para psicólogas. Já funciona, com entrada por convite, e o essencial é
+                grátis para sempre.
               </p>
               <Signup />
             </div>
@@ -86,9 +93,24 @@ export default function Home() {
           <div className={shell}>
             <SectionTitle id="como-funciona">Uma sessão, do link ao pagamento</SectionTitle>
             <p className="mt-4 max-w-[56ch] text-lg leading-relaxed text-ink-soft">
-              Como vai ser uma terça-feira às 14:00 com a {SITE.name}. Nomes e valores são de exemplo.
+              Como é uma terça-feira às 14:00 com a {SITE.name}. Nomes, horários e valores são de exemplo.
             </p>
             <Journey />
+          </div>
+        </section>
+
+        <section aria-labelledby="paciente">
+          <div className={`${shell} py-20 lg:py-32`}>
+            <SectionTitle id="paciente">Para o paciente, é só abrir um link</SectionTitle>
+            <ul className="mt-10 grid gap-x-12 md:grid-cols-2 lg:mt-14">
+              {patient.map((p) => (
+                <li key={p.title} className="border-t-2 border-ink py-7">
+                  <h3 className="font-display text-2xl font-bold leading-tight">{p.title}</h3>
+                  <p className="mb-4 mt-2 max-w-[48ch] text-lg leading-relaxed text-ink-soft">{p.text}</p>
+                  <StatusTag available={p.available} />
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
@@ -113,11 +135,10 @@ export default function Home() {
         <section aria-labelledby="planos">
           <div className={`${shell} pb-12 pt-20 lg:pb-16 lg:pt-32`}>
             <SectionTitle id="planos">Dois planos. Um deles custa zero.</SectionTitle>
-            {!SITE.launched && (
-              <p className="mt-4 text-lg text-ink-soft">
-                Tudo abaixo está em construção. Estes são os planos previstos para a abertura.
-              </p>
-            )}
+            <p className="mt-4 max-w-[56ch] text-lg leading-relaxed text-ink-soft">
+              O que está marcado como Pronto já funciona para quem tem convite. O que está como Em breve ainda não existe em
+              nenhum plano.
+            </p>
           </div>
           <div className="grid lg:grid-cols-[7fr_5fr]">
             <Plan
@@ -133,7 +154,7 @@ export default function Home() {
               name="Pro"
               price={brl(SITE.proPrice)}
               per="por mês"
-              terms={`Tudo do Grátis e mais. Teste por ${SITE.trialDays} dias, cancele quando quiser.`}
+              terms={`Preço previsto: ainda não dá para assinar. Quem tem conta testa por ${SITE.trialDays} dias, sem cartão e sem cobrança no fim.`}
               features={proFeatures}
             />
           </div>
@@ -173,12 +194,11 @@ export default function Home() {
         <section aria-labelledby="lista">
           <div className={`${shell} relative z-10 lg:pr-[420px]`}>
             <SectionTitle id="lista">
-              {SITE.launched ? "Sua próxima semana já pode começar organizada" : "Tem uma cadeira vazia para você"}
+              Tem uma cadeira vazia para você
             </SectionTitle>
             <p className="mb-7 mt-4 max-w-[48ch] text-lg leading-relaxed">
-              {SITE.launched
-                ? "Crie a conta, defina seus horários e mande o link para o primeiro paciente."
-                : "Deixe seu e-mail e avisamos no dia em que a Soleira abrir."}
+              Deixe seu e-mail e avisamos quando chegar a sua vez. Com o acesso, é só definir seus horários e mandar o link
+              para o primeiro paciente.
             </p>
             <Signup />
           </div>
@@ -196,8 +216,8 @@ export default function Home() {
             © <CurrentYear /> {SITE.name}. Feita para psicólogas no Brasil.
           </p>
           <ul className="flex gap-7 font-semibold">
-            <li><Link href="/privacidade" className="inline-block py-2 hover:underline">Privacidade</Link></li>
-            <li><Link href="/termos" className="inline-block py-2 hover:underline">Termos</Link></li>
+            <li><Link href="/privacidade" className="inline-block py-2.5 hover:underline">Privacidade</Link></li>
+            <li><Link href="/termos" className="inline-block py-2.5 hover:underline">Termos</Link></li>
             {SITE.contactEmail && (
               <li><a href={`mailto:${SITE.contactEmail}`} className="inline-block py-2 hover:underline">Contato</a></li>
             )}
@@ -238,15 +258,17 @@ function Plan({ name, price, per, terms, features: items, big, className }: Plan
       <ul className={`mt-9 grid gap-x-10 gap-y-6 ${big ? "sm:grid-cols-2" : ""}`}>
         {items.map((f) => (
           <li key={f.id}>
-            <h4 className="font-display text-xl font-bold">{f.title}</h4>
-            <p className="mt-1 max-w-[44ch] text-[17px] leading-normal">{f.text}</p>
+            <h4 className="flex flex-wrap items-center gap-x-3 gap-y-1.5 font-display text-xl font-bold leading-tight">
+              {f.title} <StatusTag available={f.available} />
+            </h4>
+            <p className="mt-1.5 max-w-[44ch] text-[17px] leading-normal">{f.text}</p>
           </li>
         ))}
       </ul>
-      {SITE.launched && (
-        <Link href={big ? "/cadastro" : "/cadastro?plano=pro"} className={`${buttonClass} mt-10`}>
-          {big ? "Criar conta grátis" : `Testar o Pro por ${SITE.trialDays} dias`}
-        </Link>
+      {big && (
+        <a href="#lista" className={`${buttonClass} mt-10 w-full sm:w-auto`}>
+          Pedir convite
+        </a>
       )}
     </article>
   );

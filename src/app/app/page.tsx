@@ -1,9 +1,12 @@
-// Agenda da semana: sessões marcadas e horários livres dos horários de atendimento.
+// Agenda da semana: sessões marcadas, folgas e horários livres dos horários de atendimento.
+import { cookies } from "next/headers";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, Plus } from "lucide-react";
 import { AtualizarSozinha } from "@/components/app/atualizar-sozinha";
+import { Novidades, buscarNovidades } from "@/components/app/novidades";
+import { PrimeirosPassos } from "@/components/app/primeiros-passos";
 import { Semana, type Dia, type ItemDia } from "@/components/app/semana";
-import { Cabecalho, Cartao, botao } from "@/components/app/ui";
+import { Cabecalho, botao } from "@/components/app/ui";
 import { perfil, sessao } from "@/lib/auth";
 import {
   agoraMs,
@@ -31,7 +34,7 @@ export default async function Page({ searchParams }: PageProps<"/app">) {
   const de = instante(semana, "00:00", eu.fuso).toISOString();
   const ate = instante(somarDias(semana, 7), "00:00", eu.fuso).toISOString();
 
-  const [{ data: sessoes, error }, { data: disponibilidade }, { count: totalPacientes }] = await Promise.all([
+  const [rSessoes, rDisponibilidade, rPacientes, rBloqueios, novidades, biscoitos] = await Promise.all([
     supabase
       .from("sessoes")
       .select("id, inicio, fim, status, modalidade, pacientes(nome)")
@@ -39,12 +42,22 @@ export default async function Page({ searchParams }: PageProps<"/app">) {
       .lt("inicio", ate)
       .order("inicio"),
     supabase.from("disponibilidade").select("dia_semana, inicio, fim").order("inicio"),
-    supabase.from("pacientes").select("id", { count: "exact", head: true }).eq("ativo", true),
+    supabase.from("pacientes").select("id", { count: "exact", head: true }),
+    supabase.from("bloqueios").select("id, inicio, fim, motivo").gt("fim", de).lt("inicio", ate).order("inicio"),
+    buscarNovidades(supabase, eu.novidades_vistas_em),
+    cookies(),
   ]);
-  if (error) throw new Error("Não foi possível carregar a agenda.");
+  // Uma falha não pode parecer agenda vazia nem horário livre
+  const erro = rSessoes.error ?? rDisponibilidade.error ?? rPacientes.error ?? rBloqueios.error;
+  if (erro) {
+    console.error("agenda.carregar", erro.code);
+    throw new Error("Não foi possível carregar a agenda.");
+  }
+  const sessoes = rSessoes.data ?? [];
+  const bloqueios = rBloqueios.data ?? [];
 
-  const janelas = (disponibilidade ?? []).map((d) => ({ dia: d.dia_semana, inicio: d.inicio, fim: d.fim }));
-  const ocupados = (sessoes ?? []).filter((s) => s.status !== "cancelada");
+  const janelas = (rDisponibilidade.data ?? []).map((d) => ({ dia: d.dia_semana, inicio: d.inicio, fim: d.fim }));
+  const ocupados = [...sessoes.filter((s) => s.status !== "cancelada"), ...bloqueios];
   const agora = agoraMs();
 
   let livresSemana = 0;
@@ -54,7 +67,7 @@ export default async function Page({ searchParams }: PageProps<"/app">) {
     const data = somarDias(semana, i);
     const itens: (ItemDia & { ordem: number })[] = [];
 
-    for (const s of sessoes ?? []) {
+    for (const s of sessoes) {
       if (noFuso(s.inicio, eu.fuso).data !== data) continue;
       if (s.status !== "cancelada") sessoesSemana++;
       itens.push({
@@ -74,10 +87,27 @@ export default async function Page({ searchParams }: PageProps<"/app">) {
       itens.push({ tipo: "livre", hora: noFuso(h, eu.fuso).hora, data, ordem: h.getTime() - 1 });
     }
 
-    // Sábado e domingo só aparecem se houver atendimento ou sessão
+    // Sábado e domingo só aparecem se houver atendimento ou sessão; folga sozinha não abre a coluna
     const fimDeSemana = [0, 6].includes(diaDaSemana(data));
     const atende = janelas.some((j) => j.dia === diaDaSemana(data));
     if (fimDeSemana && !atende && itens.length === 0) continue;
+
+    const comeco = instante(data, "00:00", eu.fuso).getTime();
+    const final = instante(somarDias(data, 1), "00:00", eu.fuso).getTime();
+    for (const b of bloqueios) {
+      const inicio = Math.max(new Date(b.inicio).getTime(), comeco);
+      const fim = Math.min(new Date(b.fim).getTime(), final);
+      if (inicio >= fim) continue;
+      itens.push({
+        tipo: "bloqueio",
+        id: b.id,
+        hora: noFuso(new Date(inicio), eu.fuso).hora,
+        fim: fim === final ? "24:00" : noFuso(new Date(fim), eu.fuso).hora,
+        diaInteiro: inicio === comeco && fim === final,
+        motivo: b.motivo,
+        ordem: inicio - 2,
+      });
+    }
 
     dias.push({
       data,
@@ -88,7 +118,22 @@ export default async function Page({ searchParams }: PageProps<"/app">) {
     });
   }
 
-  const configurado = janelas.length > 0 && eu.link_ativo;
+  const passos = [
+    { feito: Boolean(eu.nome && eu.crp), href: "/app/ajustes#perfil", texto: "Complete seu perfil com nome e CRP." },
+    {
+      feito: (eu.valor_padrao ?? 0) > 0,
+      href: "/app/ajustes#sessao",
+      texto: "Defina o valor da sessão. Sem valor, a sessão realizada não gera cobrança.",
+    },
+    {
+      feito: janelas.length > 0,
+      href: "/app/ajustes#horarios",
+      texto: "Cadastre seus horários de atendimento. Eles viram os horários livres da agenda.",
+    },
+    { feito: eu.link_ativo, href: "/app/ajustes#link", texto: "Ative seu link de agendamento e mande para os pacientes." },
+    { feito: (rPacientes.count ?? 0) > 0, href: "/app/pacientes/novo", texto: "Cadastre os pacientes que você já atende." },
+  ];
+  const mostrarPassos = passos.some((p) => !p.feito) && !biscoitos.has("passos_dispensados");
   const nav = "inline-flex size-12 items-center justify-center rounded-controle border-2 border-linha bg-white hover:border-ink";
 
   return (
@@ -123,49 +168,20 @@ export default async function Page({ searchParams }: PageProps<"/app">) {
         }
       />
 
-      {!configurado && (
-        <Cartao titulo="Primeiros passos" className="mb-5">
-          <ol className="space-y-2">
-            <Passo feito={janelas.length > 0} href="/app/ajustes#horarios">
-              Cadastre seus horários de atendimento. Eles viram os horários livres da agenda.
-            </Passo>
-            <Passo feito={eu.link_ativo} href="/app/ajustes#link">
-              Ative seu link de agendamento e mande para os pacientes.
-            </Passo>
-            <Passo feito={(totalPacientes ?? 0) > 0} href="/app/pacientes/novo">
-              Cadastre os pacientes que você já atende.
-            </Passo>
-          </ol>
-        </Cartao>
-      )}
+      <Novidades dados={novidades} fuso={eu.fuso} />
+      {mostrarPassos && <PrimeirosPassos passos={passos} />}
 
       <AtualizarSozinha />
       <Semana key={semana} dias={dias} hoje={diaHoje} />
-    </>
-  );
-}
 
-function Passo({ feito, href, children }: { feito: boolean; href: string; children: React.ReactNode }) {
-  return (
-    <li className="flex items-start gap-3">
-      <span
-        aria-hidden
-        className={`mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full border-2 text-sm font-bold ${
-          feito ? "border-tinta bg-tinta text-white" : "border-ink/30"
-        }`}
-      >
-        {feito ? "✓" : ""}
-      </span>
-      {feito ? (
-        <span className="text-ink-soft line-through decoration-1">
-          <span className="sr-only">Feito: </span>
-          {children}
-        </span>
-      ) : (
-        <Link href={href} className="font-semibold underline decoration-2 underline-offset-4">
-          {children}
+      <p className="mt-6 text-center">
+        <Link
+          href="/app/folgas"
+          className="inline-flex min-h-11 items-center text-[15px] font-semibold text-ink-soft underline decoration-2 hover:text-ink"
+        >
+          Bloquear dias ou horários
         </Link>
-      )}
-    </li>
+      </p>
+    </>
   );
 }

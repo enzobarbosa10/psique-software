@@ -1,21 +1,24 @@
-// Peças pequenas reaproveitadas na landing: chamada principal e título de seção.
-import Link from "next/link";
-import { SITE } from "@/config/site";
+// Peças pequenas reaproveitadas na landing: chamada principal, selo de situação e título de seção.
 import { WaitlistForm } from "@/components/landing/waitlist-form";
 
 export const buttonClass =
   "inline-flex min-h-14 items-center justify-center rounded-controle bg-ink px-7 text-lg font-bold text-white transition-colors duration-150 hover:bg-tinta";
 
-// Antes da abertura: lista de espera. Depois: cadastro.
+// Chamada principal: pede um convite. Quando houver cadastro, troque aqui (veja a trava em src/config/site.ts).
 export function Signup() {
-  if (!SITE.launched) return <WaitlistForm />;
+  return <WaitlistForm />;
+}
+
+// Cheio = já funciona; tracejado = ainda não existe. A palavra vai junto, sem depender da cor.
+export function StatusTag({ available }: { available: boolean }) {
   return (
-    <div>
-      <Link href="/cadastro" className={`${buttonClass} w-full sm:w-auto`}>
-        Criar conta grátis
-      </Link>
-      <p className="mt-2.5 text-[15px] text-ink-soft">Sem cartão de crédito</p>
-    </div>
+    <span
+      className={`inline-flex shrink-0 items-center rounded-controle border-2 border-ink px-2 font-sans text-[15px] font-bold leading-6 tracking-normal ${
+        available ? "bg-ink text-white" : "border-dashed text-ink"
+      }`}
+    >
+      {available ? "Pronto" : "Em breve"}
+    </span>
   );
 }
 

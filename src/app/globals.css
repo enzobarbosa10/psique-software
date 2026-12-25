@@ -114,6 +114,17 @@
   }
 }
 
+/* Documentos impressos: margem de carta e papel branco */
+@page {
+  margin: 2.4cm;
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

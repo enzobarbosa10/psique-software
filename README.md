@@ -35,7 +35,7 @@ No painel do Supabase, em **Authentication**:
 
 1. **URL Configuration**: em *Site URL* ponha o endereço do site publicado; em *Redirect URLs* adicione `http://localhost:3000/**` e `https://SEU-DOMINIO/**`. Sem isso, os links de confirmação e de nova senha não voltam para o site.
 2. **SMTP**: o envio de e-mail que vem com o Supabase só entrega para membros da sua equipe no Supabase e tem limite baixo por hora. Para psicólogas de fora conseguirem confirmar a conta, ligue um SMTP próprio (por exemplo, Resend) em *Emails → SMTP Settings*.
-3. Depois, mude `launched` para `true` em `src/config/site.ts`.
+3. Crie a rota `/cadastro` e siga a trava em `src/config/site.ts` antes de mudar `launched` para `true`.
 
 ## Publicar na Vercel
 
@@ -51,6 +51,7 @@ Observação: o plano gratuito da Vercel (Hobby) é para uso não comercial. Qua
 - `src/app/page.tsx`: a landing page
 - `src/app/app/`: o sistema (agenda, pacientes, sessões, financeiro, ajustes)
 - `src/app/agendar/[slug]/`: o link público de agendamento
+- `src/app/responder/[token]/`: o formulário que o paciente responde pelo link
 - `src/app/entrar`, `cadastro`, `recuperar-senha`, `auth/callback`: acesso à conta
 - `src/actions/`: tudo o que grava no banco (cada ação confere quem está logada)
 - `src/lib/`: sessão (`auth.ts`), datas no fuso da psicóloga (`datas.ts`), horários livres (`horarios.ts`)
@@ -69,6 +70,18 @@ O botão **Feedback**, no topo do sistema, grava na tabela `feedbacks` (leia no 
 Para receber um e-mail a cada feedback, crie uma conta gratuita no Resend e cadastre `RESEND_API_KEY` e
 `FEEDBACK_EMAIL` (o e-mail da conta do Resend) na Vercel. Sem elas, o feedback é salvo sem aviso.
 
+## Plano Pro
+
+Cada conta pode testar o Pro por 7 dias, uma vez, em **Ajustes → Plano**. Ainda não há cobrança: depois do teste,
+quem libera o Pro é você, com `npm run acesso -- pro`. Quando o Pro acaba, a pessoa continua lendo o que criou, mas
+não cria nem edita. Quem garante isso é o banco (função `tem_pro` e regras de RLS), não só a tela.
+Os 7 dias aparecem em dois lugares: `trialDays` em `src/config/site.ts` e a função `iniciar_teste` no banco.
+
+- **Documentos**: modelos prontos em `src/lib/documentos.ts`. O documento emitido é uma cópia fechada; se sair errado,
+  é cancelado. O PDF sai pela impressão do navegador.
+- **Formulários**: modelos prontos em `src/lib/formularios.ts`. O paciente responde em `/responder/<código>`, sem conta,
+  uma única vez, em até 30 dias.
+
 ## Acessos ao sistema
 
 O sistema abre em `/login`, com usuário e senha. O botão “Entrar” da landing leva até ele. Não há cadastro aberto:
@@ -79,6 +92,11 @@ npm run acesso -- criar ana.souza SenhaForte123 "Ana Souza"   # cria um acesso
 npm run acesso -- senha ana.souza OutraSenha456               # troca a senha
 npm run acesso -- listar                                       # lista quem tem acesso e o último login
 npm run acesso -- remover ana.souza                            # apaga a conta e todos os dados dela
+npm run acesso -- pro ana.souza 30                             # soma 30 dias de Pro, como cortesia
+npm run acesso -- pro ana.souza 30 pago 49,90                  # soma 30 dias pagos (valor total do período)
+npm run acesso -- gratis ana.souza                             # volta para o Grátis, sem apagar nada
+npm run metricas                                               # testes, assinantes, receita e cancelamentos, só em totais
+npm test                                                       # testes automáticos
 ```
 
 Depois de entrar, a pessoa pode trocar a própria senha em Ajustes.

@@ -56,6 +56,21 @@ export async function salvarSessaoPadrao(_: Estado, fd: FormData): Promise<Estad
   return sucesso("Padrões da sessão salvos.");
 }
 
+export async function salvarPix(_: Estado, fd: FormData): Promise<Estado> {
+  const { supabase, id } = await sessao();
+  const chave = String(fd.get("chave_pix") ?? "").replace(/\s+/g, " ").trim();
+  if (chave.length > 140)
+    return falha("A chave Pix tem até 140 caracteres. Use a chave (CPF, CNPJ, celular, e-mail ou aleatória), não o código copia e cola.");
+
+  const { error } = await supabase.from("profissionais").update({ chave_pix: chave || null }).eq("id", id);
+  if (error) {
+    console.error("ajustes.pix", error.code);
+    return falha(ERRO_GERAL);
+  }
+  atualizar();
+  return sucesso(chave ? "Chave Pix salva." : "Chave Pix removida.");
+}
+
 export async function adicionarHorario(_: Estado, fd: FormData): Promise<Estado> {
   const { supabase } = await sessao();
   const dias = fd.getAll("dia").map(Number).filter((d) => Number.isInteger(d) && d >= 0 && d <= 6);
@@ -67,8 +82,15 @@ export async function adicionarHorario(_: Estado, fd: FormData): Promise<Estado>
   if (minutos(fim) <= minutos(inicio)) return falha("O fim precisa ser depois do início.");
 
   // Não deixa dois períodos se sobreporem no mesmo dia
-  const { data: existentes } = await supabase.from("disponibilidade").select("dia_semana, inicio, fim").in("dia_semana", dias);
-  const sobrepoe = (existentes ?? []).some(
+  const { data: existentes, error: erroExistentes } = await supabase
+    .from("disponibilidade")
+    .select("dia_semana, inicio, fim")
+    .in("dia_semana", dias);
+  if (erroExistentes) {
+    console.error("ajustes.horario.ler", erroExistentes.code);
+    return falha(ERRO_GERAL);
+  }
+  const sobrepoe = existentes.some(
     (e) => minutos(e.inicio) < minutos(fim) && minutos(e.fim) > minutos(inicio),
   );
   if (sobrepoe) return falha("Esse período se sobrepõe a outro já cadastrado num desses dias. Remova o outro antes ou escolha outro horário.");

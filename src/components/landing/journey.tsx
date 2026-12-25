@@ -2,6 +2,7 @@
 import { journey } from "@/content/landing";
 import { brl } from "@/config/site";
 import { Chair } from "@/components/landing/chair";
+import { StatusTag } from "@/components/landing/ui";
 
 type StepId = (typeof journey)[number]["id"];
 
@@ -39,13 +40,9 @@ function Piece({ id }: { id: StepId }) {
     );
   if (id === "sala")
     return (
-      <div aria-hidden className="grid grid-cols-2 overflow-hidden rounded-2xl">
-        <div className="bg-tinta px-6 pt-8">
-          <Chair free className="mx-auto w-24" />
-        </div>
-        <div className="bg-gratis px-6 pt-8">
-          <Chair free={false} className="mx-auto w-24" />
-        </div>
+      <div aria-hidden className="flex justify-center gap-10 overflow-hidden rounded-2xl bg-tinta px-6 pt-8">
+        <Chair free className="w-24" />
+        <Chair free={false} className="w-24" />
       </div>
     );
   if (id === "prontuario")
@@ -88,6 +85,10 @@ export function Journey() {
               {step.title}
             </h3>
             <p className="mt-3 max-w-[46ch] text-lg leading-relaxed text-ink-soft">{step.text}</p>
+            <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-[17px] font-semibold">
+              <StatusTag available={!step.soon} />
+              {step.soon}
+            </p>
           </div>
           <div className="md:col-span-5">
             <Piece id={step.id} />
