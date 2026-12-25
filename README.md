@@ -42,9 +42,22 @@ No painel do Supabase, em **Authentication**:
 1. Crie um repositório no GitHub e envie o projeto (`git push`).
 2. Em vercel.com, clique em **Add New → Project** e importe o repositório. A Vercel detecta o Next.js sozinha.
 3. Em **Settings → Environment Variables**, cadastre as variáveis do `.env.example` que estiver usando.
-4. Hoje o projeto não está ligado ao GitHub na Vercel, então `git push` não publica: use `vercel --prod`. Para publicar a cada push, conecte o repositório em **Settings → Git**.
+4. O projeto está ligado ao GitHub na Vercel: `git push` na `main` publica o site, e em outra branch cria uma prévia.
+5. Visitas e velocidade aparecem em **Analytics** e **Speed Insights**. Só as páginas públicas são medidas (`src/lib/medicao.ts`); não inclua páginas do sistema nem links de paciente.
 
 Observação: o plano gratuito da Vercel (Hobby) é para uso não comercial. Quando a Soleira começar a cobrar, os termos pedem o plano Pro.
+
+### Ambientes
+
+| Ambiente | Como publicar | Banco |
+|---|---|---|
+| Local | `npm run dev` | o do `.env.local` |
+| Prévia | `git push` na branch `staging` (ou em outra que não seja a `main`) | `soleira-teste`, só dados inventados |
+| Produção | juntar a `staging` na `main` e dar `git push` | `soleira`, dados reais |
+
+- A prévia só abre para quem está logado na sua conta da Vercel.
+- Migração nova: rode primeiro no `soleira-teste`, teste na prévia e só depois rode no `soleira`.
+- Não use `vercel env pull` por cima do `.env.local`: ele apagaria a `SUPABASE_SERVICE_ROLE_KEY`, que não fica na Vercel.
 
 ## Onde está cada coisa
 

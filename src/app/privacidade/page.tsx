@@ -107,6 +107,12 @@ const secoes: Secao[] = [
           registros de erro que o nosso código escreve entram só o nome da operação e o código do erro, sem nomes, telefones
           nem conteúdo clínico.
         </p>
+        <h3>Medição de visitas</h3>
+        <p>
+          Na página inicial, nesta política e nos termos de uso, medimos as visitas e a velocidade de carregamento: página
+          aberta, site de origem, país, tipo de aparelho, navegador e tempo de carregamento. A medição não usa cookies e não
+          acontece dentro do sistema, no login nem nas páginas de agendamento, sessão e formulário.
+        </p>
       </>
     ),
   },
@@ -133,6 +139,9 @@ const secoes: Secao[] = [
           <li>
             <strong>Registros técnicos:</strong> manter o serviço no ar e investigar erros e abusos.
           </li>
+          <li>
+            <strong>Medição de visitas:</strong> saber quantas pessoas visitam o site, de onde vêm e se as páginas abrem rápido.
+          </li>
         </ul>
         <p>
           Não vendemos dados, não mostramos anúncios e não usamos o que você ou seus pacientes escrevem para treinar
@@ -152,7 +161,7 @@ const secoes: Secao[] = [
             <strong>Supabase:</strong> banco de dados e login. O banco fica em São Paulo.
           </li>
           <li>
-            <strong>Vercel:</strong> hospedagem do site. As páginas são montadas nos servidores dela, então os dados mostrados
+            <strong>Vercel:</strong> hospedagem do site e medição de visitas das páginas públicas. As páginas são montadas nos servidores dela, então os dados mostrados
             ou enviados passam por lá. Esses servidores podem ficar fora do Brasil.
           </li>
           <li>
@@ -276,7 +285,7 @@ const secoes: Secao[] = [
             <strong>Avisos dispensados:</strong> lembra que ela já fechou um aviso do sistema, para não mostrar de novo.
           </li>
         </ul>
-        <p>Não há cookies de anúncio nem de medição de visitas.</p>
+        <p>Não há cookies de anúncio. A medição de visitas das páginas públicas funciona sem cookies.</p>
       </>
     ),
   },

@@ -1,5 +1,6 @@
 // Moldura das páginas legais: aviso de versão preliminar, sumário e seções com endereço próprio.
 import Link from "next/link";
+import { Medicao } from "@/components/medicao";
 import { SITE } from "@/config/site";
 import { ATUALIZADO_EM, LEGAL, PRELIMINAR } from "@/content/legal";
 
@@ -18,6 +19,7 @@ export function Documento({
 }) {
   return (
     <div className="flex min-h-dvh flex-col">
+      {process.env.VERCEL_ENV === "production" && <Medicao />}
       <a
         href="#conteudo"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-controle focus:bg-white focus:px-4 focus:py-2"

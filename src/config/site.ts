@@ -39,9 +39,11 @@ if (SITE.launched) {
   throw new Error("SITE.launched está true, mas o cadastro não existe. Leia a trava em src/config/site.ts antes de abrir.");
 }
 
-// Endereço público do site: variável própria, domínio de produção da Vercel ou máquina local
+// Endereço público do site: variável própria, endereço da branch (nas prévias da Vercel), domínio de
+// produção ou máquina local. Sem o da branch, os links criados numa prévia levariam para o site real.
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_ENV === "preview" && process.env.VERCEL_BRANCH_URL ? `https://${process.env.VERCEL_BRANCH_URL}` : "") ||
   (process.env.VERCEL_PROJECT_PRODUCTION_URL
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
     : "http://localhost:3000");

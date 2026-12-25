@@ -10,6 +10,7 @@ import { MobileMenu } from "@/components/landing/mobile-menu";
 import { WaitingRoom } from "@/components/landing/waiting-room";
 import { WhatsAppFab } from "@/components/landing/whatsapp-fab";
 import { SectionTitle, Signup, StatusTag, buttonClass } from "@/components/landing/ui";
+import { Medicao } from "@/components/medicao";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -34,6 +35,7 @@ export default function Home() {
 
   return (
     <>
+      {process.env.VERCEL_ENV === "production" && <Medicao />}
       <a
         href="#conteudo"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-controle focus:bg-white focus:px-4 focus:py-2"
